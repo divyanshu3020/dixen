@@ -1,22 +1,19 @@
-import dynamic from "next/dynamic";
-import Hero from "@/components/Hero";
-
-const Hand = dynamic(() => import("@/components/Hand"));
-const Skills = dynamic(() => import("@/components/Skills"));
-const Experience = dynamic(() => import("@/components/Exp"));
-const Projects = dynamic(() => import("@/components/Proj"));
-const Footer = dynamic(() => import("@/components/Footer"));
+import Hero from "@/components/sections/Hero";
+import Hand from "@/components/sections/Hand";
+import Skills from "@/components/sections/Skills";
+import Experience from "@/components/sections/Exp";
+import Projects from "@/components/sections/Proj";
+import Footer from "@/components/sections/Footer";
 
 export default function Home() {
   return (
-    <>
-      {/* <Navbar /> */}
+    <main>
       <Hero />
       <Hand />
       <Skills />
       <Experience />
       <Projects />
       <Footer />
-    </>
+    </main>
   );
 }
