@@ -8,10 +8,10 @@ export const gifs = {
   gif7: "/videos/mindblown.mp4",
   gif8: "/videos/nope.mp4",
   gif9: "/videos/panda.mp4",
-  gif10: "videos/signbridge-gif.mp4",
+  gif10: "/videos/signbridge-gif.mp4",
   gif11: "/videos/simpsons.mp4",
   gif12: "/videos/tutor.mp4",
-  gif13:"/videos/cateye.mp4",
-  gif14:"/videos/penguin.mp4",
+  gif13: "/videos/cateye.mp4",
+  gif14: "/videos/penguin.mp4",
   nogif: "/videos/sherek.mp4",
-};
+} as const;
