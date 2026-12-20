@@ -1,115 +1,52 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { redis } from "@/lib/redis";
 import type { VibeVote } from "@/types/database";
-import { getOrSetCache, invalidateCache } from "@/utils/cache";
-import Logger from "@/utils/logger";
 
-const log = Logger.create("API:VIBES");
-const CACHE_KEY = "portfolio:vibes";
+const KEY = "portfolio:vibes";
+const ALLOWED_VIBES = ["No vibe", "Meh", "Fire", "Dead", "King"] as const;
+const ALLOWED_SET = new Set<string>(ALLOWED_VIBES);
 
 export async function GET() {
-  log.info("GET request received");
   try {
-    const fetchFromDB = async () => {
-      log.info("Fetching vibe counts from Supabase...");
-      const { data, error } = await supabase
-        .from("vibe_votes")
-        .select("*")
-        .order("vibe_type", { ascending: true });
+    const hash = await redis.hgetall<Record<string, number | string>>(KEY);
+    const now = new Date().toISOString();
 
-      if (error) {
-        log.error("Supabase error fetching vibes:", error);
-        throw error;
-      }
-      log.info(`Successfully fetched ${data?.length || 0} vibe types from Supabase`);
-      return (data || []) as VibeVote[];
-    };
+    const data: VibeVote[] = ALLOWED_VIBES.map((vibeType) => ({
+      id: vibeType,
+      vibe_type: vibeType,
+      count: Number(hash?.[vibeType] ?? 0) || 0,
+      updated_at: now,
+    }));
 
-    const data = await getOrSetCache(CACHE_KEY, fetchFromDB, 3600);
     return NextResponse.json({ data });
   } catch (err) {
-    console.error("Unexpected error in GET /api/vibes:", err);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 },
-    );
+    console.error("GET /api/vibes error:", err);
+    return NextResponse.json({ error: "Database error" }, { status: 500 });
   }
 }
 
 export async function POST(request: NextRequest) {
-  log.info("POST request received");
   try {
-    const body = await request.json();
-    const { vibe_type } = body;
+    const body = (await request.json()) as { vibe_type?: unknown };
+    const vibeType =
+      typeof body.vibe_type === "string" ? body.vibe_type.trim() : "";
 
-    if (!vibe_type || typeof vibe_type !== "string") {
-      log.warn("Missing or invalid vibe_type in request body");
-      return NextResponse.json(
-        { error: "vibe_type is required" },
-        { status: 400 },
-      );
+    if (!ALLOWED_SET.has(vibeType)) {
+      return NextResponse.json({ error: "Invalid vibe_type" }, { status: 400 });
     }
 
-    log.info(`Processing vibe: ${vibe_type}`);
-    const { data: existing, error: fetchError } = await supabase
-      .from("vibe_votes")
-      .select("*")
-      .eq("vibe_type", vibe_type)
-      .single();
+    const count = await redis.hincrby(KEY, vibeType, 1);
 
-    if (fetchError && fetchError.code !== "PGRST116") {
-      log.error(`Error fetching existing vibe ${vibe_type}:`, fetchError);
-      return NextResponse.json(
-        { error: "Failed to update vibe" },
-        { status: 500 },
-      );
-    }
+    const vote: VibeVote = {
+      id: vibeType,
+      vibe_type: vibeType,
+      count,
+      updated_at: new Date().toISOString(),
+    };
 
-    if (existing) {
-      log.info(`Vibe ${vibe_type} exists. Incrementing count to ${existing.count + 1}...`);
-      const { data, error } = await supabase
-        .from("vibe_votes")
-        .update({ count: existing.count + 1 })
-        .eq("vibe_type", vibe_type)
-        .select()
-        .single();
-
-      if (error) {
-        log.error(`Error updating vibe ${vibe_type}:`, error);
-        return NextResponse.json(
-          { error: "Failed to update vibe" },
-          { status: 500 },
-        );
-      }
-
-      log.info(`Vibe ${vibe_type} updated successfully`);
-      await invalidateCache(CACHE_KEY);
-      return NextResponse.json({ data: data as VibeVote });
-    } else {
-      log.info(`Vibe ${vibe_type} does not exist. Creating new entry...`);
-      const { data, error } = await supabase
-        .from("vibe_votes")
-        .insert([{ vibe_type, count: 1 }])
-        .select()
-        .single();
-
-      if (error) {
-        log.error(`Error creating vibe entry ${vibe_type}:`, error);
-        return NextResponse.json(
-          { error: "Failed to create vibe" },
-          { status: 500 },
-        );
-      }
-
-      log.info(`Vibe ${vibe_type} created successfully`);
-      await invalidateCache(CACHE_KEY);
-      return NextResponse.json({ data: data as VibeVote }, { status: 201 });
-    }
+    return NextResponse.json({ data: vote });
   } catch (err) {
-    log.error("Unexpected error in POST /api/vibes:", err);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 },
-    );
+    console.error("POST /api/vibes error:", err);
+    return NextResponse.json({ error: "Failed to update vibe" }, { status: 500 });
   }
 }

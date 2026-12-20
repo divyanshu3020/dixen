@@ -1,94 +1,69 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase";
+import { redis } from "@/lib/redis";
 import type { GuestbookEntry } from "@/types/database";
-import { getOrSetCache, invalidateCache } from "@/utils/cache";
-import Logger from "@/utils/logger";
 
-const log = Logger.create("API:GUESTBOOK");
-const CACHE_KEY = "portfolio:guestbook";
+const KEY = "portfolio:guestbook";
+const MAX_ENTRIES = 100;
+const MAX_NAME_LEN = 60;
+const MAX_MESSAGE_LEN = 300;
 
 export async function GET() {
-  log.info("GET request received");
   try {
-    const fetchFromDB = async () => {
-      log.info("Fetching guestbook entries from Supabase...");
-      const { data, error } = await supabase
-        .from("guestbook_entries")
-        .select("*")
-        .order("created_at", { ascending: false });
+    const raw = await redis.lrange<GuestbookEntry | string>(
+      KEY,
+      0,
+      MAX_ENTRIES - 1
+    );
 
-      if (error) {
-        log.error("Supabase error fetching guestbook:", error);
-        throw error;
-      }
-      log.info(`Successfully fetched ${data?.length || 0} entries from Supabase`);
-      return (data || []) as GuestbookEntry[];
-    };
+    const data: GuestbookEntry[] = (raw ?? []).map((item) =>
+      typeof item === "string" ? (JSON.parse(item) as GuestbookEntry) : item
+    );
 
-    const data = await getOrSetCache(CACHE_KEY, fetchFromDB, 3600);
     return NextResponse.json({ data });
   } catch (err) {
-    console.error("Unexpected error in GET /api/guestbook:", err);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 },
-    );
+    console.error("GET /api/guestbook error:", err);
+    return NextResponse.json({ error: "Database error" }, { status: 500 });
   }
 }
 
 export async function POST(request: NextRequest) {
-  log.info("POST request received");
   try {
-    const body = await request.json();
-    const { name, message } = body;
+    const body = (await request.json()) as {
+      name?: unknown;
+      message?: unknown;
+    };
 
-    if (!name || typeof name !== "string" || !name.trim()) {
-      log.warn("Missing or invalid name in request body");
-      return NextResponse.json({ error: "Name is required" }, { status: 400 });
-    }
+    const name = typeof body.name === "string" ? body.name.trim() : "";
+    const message = typeof body.message === "string" ? body.message.trim() : "";
 
-    if (!message || typeof message !== "string" || !message.trim()) {
-      log.warn("Missing or invalid message in request body");
+    if (!name || name.length > MAX_NAME_LEN) {
       return NextResponse.json(
-        { error: "Message is required" },
-        { status: 400 },
+        { error: `Name is required (max ${MAX_NAME_LEN} chars)` },
+        { status: 400 }
       );
     }
 
-    log.info(`Saving new guestbook entry from ${name.trim()}...`);
-    const { data, error } = await supabase
-      .from("guestbook_entries")
-      .insert([
-        {
-          name: name.trim(),
-          message: message.trim(),
-          liked: false,
-        },
-      ])
-      .select();
-
-    if (error) {
-      log.error("Error inserting entry into Supabase:", error);
+    if (!message || message.length > MAX_MESSAGE_LEN) {
       return NextResponse.json(
-        { error: "Failed to post entry" },
-        { status: 500 },
+        { error: `Message is required (max ${MAX_MESSAGE_LEN} chars)` },
+        { status: 400 }
       );
     }
 
-    log.info("Successfully posted to guestbook. ID:", (data as any)?.[0]?.id);
+    const entry: GuestbookEntry = {
+      id: crypto.randomUUID(),
+      name,
+      message,
+      created_at: new Date().toISOString(),
+      liked: false,
+    };
 
-    // Invalidate cache on new entry
-    await invalidateCache(CACHE_KEY);
+    await redis.lpush(KEY, JSON.stringify(entry));
+    await redis.ltrim(KEY, 0, MAX_ENTRIES - 1);
 
-    return NextResponse.json(
-      { data: data?.[0] as GuestbookEntry },
-      { status: 201 },
-    );
+    return NextResponse.json({ data: entry }, { status: 201 });
   } catch (err) {
-    log.error("Unexpected error in POST /api/guestbook:", err);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 },
-    );
+    console.error("POST /api/guestbook error:", err);
+    return NextResponse.json({ error: "Failed to post entry" }, { status: 500 });
   }
 }
