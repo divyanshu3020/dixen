@@ -24,24 +24,27 @@ function getBentoSpan(project: ProjectItem): string {
 function ProjectCard({ project }: { project: ProjectItem }) {
   const isVideo = project.media.endsWith(".mp4");
   const [mediaFailed, setMediaFailed] = useState(false);
+  const [mobilePreview, setMobilePreview] = useState(false);
   const canReveal = !mediaFailed && Boolean(project.media);
   const isTopRow = project.span === "wide" || project.span === "medium";
+  const showMediaOnly = canReveal && mobilePreview;
 
   return (
-    <a
-      href={project.link}
-      target="_blank"
-      rel="noopener noreferrer"
+    <div
       className={`group relative flex flex-col justify-between h-full ${
         isTopRow
           ? "min-h-[200px] sm:min-h-[235px]"
           : "min-h-[190px] sm:min-h-[215px]"
       } rounded-2xl overflow-hidden bg-[#09090e] border border-white/[0.08] transition-all duration-250 hover:border-white/25 hover:-translate-y-0.5`}
     >
-      {/* Background media: only reveals cleanly on hover when media actually exists */}
+      {/* Background media — reveals on hover (desktop) OR Preview tap (touch) */}
       <div
         className={`absolute inset-0 z-0 transition-opacity duration-300 ${
-          canReveal ? "opacity-35 group-hover:opacity-100" : "opacity-100"
+          !canReveal
+            ? "opacity-100"
+            : showMediaOnly
+              ? "opacity-100"
+              : "opacity-35 md:group-hover:opacity-100"
         }`}
       >
         {canReveal ? (
@@ -67,10 +70,14 @@ function ProjectCard({ project }: { project: ProjectItem }) {
         )}
       </div>
 
-      {/* Dark gradient overlay — only fades on hover when real media exists */}
+      {/* Dark gradient overlay */}
       <div
         className={`absolute inset-0 z-[1] transition-opacity duration-300 pointer-events-none ${
-          canReveal ? "group-hover:opacity-0" : ""
+          showMediaOnly
+            ? "opacity-0"
+            : canReveal
+              ? "md:group-hover:opacity-0"
+              : ""
         }`}
         style={{
           background: `linear-gradient(135deg, rgba(7,7,11,0.94) 0%, rgba(9,9,14,0.82) 55%, ${project.color}18 100%)`,
@@ -85,25 +92,58 @@ function ProjectCard({ project }: { project: ProjectItem }) {
         }}
       />
 
-      {/* Minimal hover pill — only rendered when media actually exists */}
+      {/* Full-card link sits behind interactive buttons */}
+      <a
+        href={project.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${project.title}`}
+        className="absolute inset-0 z-[5]"
+      />
+
+      {/* Floating pill shown on desktop hover OR active mobile preview */}
       {canReveal && (
-        <div className="pointer-events-none absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <div
+          className={`pointer-events-none absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between transition-opacity duration-300 ${
+            showMediaOnly
+              ? "opacity-100"
+              : "opacity-0 md:group-hover:opacity-100"
+          }`}
+        >
           <span className="px-3 py-1 rounded-full bg-black/75 backdrop-blur-sm border border-white/15 font-sans text-xs font-semibold text-white">
             {project.title}
           </span>
-          <span
-            className="px-3 py-1 rounded-full bg-black/75 backdrop-blur-sm border border-white/15 font-sans text-xs font-semibold"
-            style={{ color: project.color }}
-          >
-            View ↗
-          </span>
+          <div className="flex items-center gap-2 pointer-events-auto">
+            {showMediaOnly && (
+              <button
+                type="button"
+                onClick={() => setMobilePreview(false)}
+                className="md:hidden px-3 py-1 rounded-full bg-black/80 border border-white/20 font-sans text-xs font-medium text-white/85 cursor-pointer"
+              >
+                Info
+              </button>
+            )}
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1 rounded-full bg-black/75 backdrop-blur-sm border border-white/15 font-sans text-xs font-semibold"
+              style={{ color: project.color }}
+            >
+              View ↗
+            </a>
+          </div>
         </div>
       )}
 
-      {/* Card content — only hides on hover when real media exists */}
+      {/* Card content */}
       <div
-        className={`relative z-10 flex flex-col justify-between h-full p-5 sm:p-6 gap-4 transition-opacity duration-300 ${
-          canReveal ? "group-hover:opacity-0" : ""
+        className={`relative z-10 pointer-events-none flex flex-col justify-between h-full p-5 sm:p-6 gap-4 transition-opacity duration-300 ${
+          showMediaOnly
+            ? "opacity-0"
+            : canReveal
+              ? "md:group-hover:opacity-0"
+              : ""
         }`}
       >
         <div className="flex items-center justify-between gap-3">
@@ -122,9 +162,20 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               {project.subtitle}
             </span>
           </div>
-          <span className="font-mono text-[11px] text-white/35">
-            {project.number}
-          </span>
+          <div className="flex items-center gap-2">
+            {canReveal && (
+              <button
+                type="button"
+                onClick={() => setMobilePreview(true)}
+                className="md:hidden pointer-events-auto px-2.5 py-0.5 rounded-full border border-white/15 bg-black/60 font-mono text-[10px] text-white/75 active:bg-white/10 cursor-pointer"
+              >
+                Preview
+              </button>
+            )}
+            <span className="font-mono text-[11px] text-white/35">
+              {project.number}
+            </span>
+          </div>
         </div>
 
         <div>
@@ -176,7 +227,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
           </span>
         </div>
       </div>
-    </a>
+    </div>
   );
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
+import Link from "next/link";
 import Reveal from "@/components/ui/Reveal";
 
 const SOCIALS = [
@@ -713,26 +714,34 @@ export default function Footer() {
               />
             </div>
 
-            <div className="flex items-center gap-4 text-xs font-sans">
-              <button
-                type="button"
-                onClick={saveSnapshot}
-                className="font-medium text-pink-300 hover:text-white transition-colors cursor-pointer"
-              >
-                Save to gallery →
-              </button>
-              {hasTagged && (
+            <div className="flex items-center justify-between gap-3 text-xs font-sans">
+              <div className="flex items-center gap-4">
                 <button
                   type="button"
-                  onClick={clearCanvas}
-                  className="text-white/40 hover:text-white/80 transition-colors cursor-pointer"
+                  onClick={saveSnapshot}
+                  className="font-medium text-pink-300 hover:text-white transition-colors cursor-pointer"
                 >
-                  Clear
+                  Save to gallery →
                 </button>
-              )}
-              {savedToast && (
-                <span className="text-purple-300 text-[11px]">✓ Saved</span>
-              )}
+                {hasTagged && (
+                  <button
+                    type="button"
+                    onClick={clearCanvas}
+                    className="text-white/40 hover:text-white/80 transition-colors cursor-pointer"
+                  >
+                    Clear
+                  </button>
+                )}
+                {savedToast && (
+                  <span className="text-purple-300 text-[11px]">✓ Saved</span>
+                )}
+              </div>
+              <Link
+                href="/spraywall"
+                className="font-mono text-[11px] text-white/55 hover:text-white transition-colors shrink-0"
+              >
+                Gallery ↗
+              </Link>
             </div>
           </div>
 
