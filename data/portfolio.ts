@@ -23,18 +23,38 @@ export interface ExperienceItem {
   color: string;
 }
 
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 export interface ProjectItem {
   number: string;
+  slug: string;
   title: string;
   subtitle: string;
   description: string;
   tags: string[];
-  /** Path to image (e.g. "/images/foo.png") or mp4 video (e.g. gifs.gif5) */
-  media: string;
+  /** Optional path to image (e.g. "/images/foo.png") or mp4 video (e.g. gifs.gif5) */
+  media?: string;
+  /** Descriptive alt text for SEO & accessibility when media is an image */
+  mediaAlt?: string;
   color: string;
   link: string;
+  /** Optional label for the primary external link (e.g. "Live Demo", "GitHub Repo") */
+  linkLabel?: string;
+  /** Optional additional links (e.g. split microservice repos, live site + source) */
+  links?: ProjectLink[];
   /** Optional Bento width on desktop (defaults automatically if omitted) */
   span?: "wide" | "medium" | "third" | "half";
+  /** Structured case-study details rendered on /projects/[slug] */
+  caseStudy: {
+    overview: string;
+    focus: string[];
+    architecture: string[];
+    role: string;
+    category: "Backend & Infrastructure" | "AI & Full-Stack" | "Web3" | "UI/UX Design" | "Frontend";
+  };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -44,10 +64,11 @@ export const experiences: ExperienceItem[] = [
   {
     role: "Software Development Engineer (SDE-1)",
     company: "Cladbe / Property.new",
-    period: "Apr 2026 – Present", // TODO: confirm exact full-time conversion month
+    period: "Apr 2026 – Present",
     location: "On-site",
     type: "Full-time",
     current: true,
+    // TODO: Add verified measurable outcomes/impact metrics after preparing copy
     description:
       "Converted from intern to full-time SDE-1. Owning end-to-end feature delivery across backend APIs, database schemas, media pipelines, and production Next.js surfaces while coordinating deployments and caching behavior.",
     tags: [
@@ -93,9 +114,10 @@ export const experiences: ExperienceItem[] = [
   {
     role: "Full Stack Developer (Volunteer)",
     company: "Ethical Learner",
-    period: "2025", // TODO: add exact start – end months
-    location: "Remote", // TODO: confirm Remote / Hybrid / On-site
+    period: "Dec 2025 – Jun 2026",
+    location: "Remote",
     type: "Volunteer",
+    // TODO: Add verified measurable outcomes/impact metrics after preparing copy
     description:
       "Volunteered to build user and admin dashboards, live class scheduling workflows, subscription handling, and Edge JWT authentication for learning flows.",
     tags: ["Next.js", "TypeScript", "Edge JWT", "Tailwind CSS"],
@@ -131,101 +153,276 @@ export const experiences: ExperienceItem[] = [
 export const projects: ProjectItem[] = [
   {
     number: "01",
-    title: "URL Shortener",
+    slug: "divxurlshortner",
+    title: "divxurlshortner",
     subtitle: "Backend × Infrastructure",
+    // TODO: Add screenshot/demo media in public/images/ or public/videos/ when ready
+    // TODO: Add verified measurable outcomes (e.g. latency, cache hit rate) after deployment
     description:
       "Split-service URL shortener using Snowflake Base62 IDs, ScyllaDB, Redis, Nginx gateway, and Docker Compose deployed on GCP with a Cloudflare Workers frontend.",
     tags: ["Fastify", "TypeScript", "ScyllaDB", "Redis", "GCP", "Cloudflare"],
-    media: "/images/url-shortener.png", // TODO: replace with your actual image path or gif
     color: "#0ea5e9",
-    link: "https://github.com/divyanshu3020", // TODO: replace with exact repo or live URL
+    link: "https://url-frontend.divyanshus068.workers.dev/",
+    linkLabel: "Live Site",
+    links: [
+      {
+        label: "Frontend Repo",
+        url: "https://github.com/divyanshu3020/url-frontend",
+      },
+      {
+        label: "Generation Service Repo",
+        url: "https://github.com/divyanshu3020/url-generation-service",
+      },
+      {
+        label: "Resolver Service Repo",
+        url: "https://github.com/divyanshu3020/url-resolver-service",
+      },
+    ],
     span: "wide",
+    caseStudy: {
+      overview:
+        "A split-service URL shortener (divxurlshortner) engineered around distributed ID generation, low-latency redirects, and clean separation between edge frontend delivery and containerized backend microservices.",
+      focus: [
+        "Collision-free short codes generated with Snowflake IDs encoded in Base62.",
+        "Read-heavy redirect path backed by Redis caching in front of ScyllaDB.",
+        "Split microservice architecture separating URL generation, resolution, and frontend delivery.",
+      ],
+      architecture: [
+        "Cloudflare Workers frontend (url-frontend) serving user-facing interactions at the edge.",
+        "Nginx gateway routing traffic to Fastify TypeScript generation and resolver services.",
+        "ScyllaDB for durable high-throughput URL mappings and Redis for hot-key caching.",
+        "Packaged with Docker Compose and deployed on Google Cloud Platform (GCP).",
+      ],
+      role: "Backend & Infrastructure Engineer",
+      category: "Backend & Infrastructure",
+    },
   },
   {
     number: "02",
-    title: "dev rag",
+    slug: "divxrag",
+    title: "divxrag",
     subtitle: "AI × Full-Stack",
+    // TODO: Add screenshot/demo media in public/images/ or public/videos/ when ready
+    // TODO: Add verified measurable outcomes (e.g. PDF size limits, chunking/retrieval details)
     description:
       "Cloudflare-deployed PDF Q&A utility featuring client-side PDF parsing, chunking, embeddings, configurable top-K vector search, and streaming Gemini responses.",
     tags: ["TypeScript", "RAG", "Vector Search", "Gemini API", "Cloudflare"],
-    media: "/images/dev-rag.png", // TODO: replace with your actual image path or gif
     color: "#10b981",
-    link: "https://github.com/divyanshu3020", // TODO: replace with exact repo or live URL
+    link: "https://divxrag.divyanshus068.workers.dev/",
+    linkLabel: "Live Site",
+    links: [
+      {
+        label: "GitHub Repository",
+        url: "https://github.com/divyanshu3020/divxrag",
+      },
+    ],
     span: "medium",
+    caseStudy: {
+      overview:
+        "A Retrieval-Augmented Generation (RAG) utility (divxrag) deployed on Cloudflare that lets users upload PDFs and ask grounded questions with real-time streaming answers powered by Google Gemini.",
+      focus: [
+        "Client-side PDF parsing and text chunking to keep document ingestion lightweight.",
+        "Embedding generation paired with configurable top-K vector similarity search.",
+        "Streaming Gemini responses so answers start appearing immediately.",
+      ],
+      architecture: [
+        "Browser-side PDF extraction and chunking pipeline.",
+        "Vector search layer with tunable top-K retrieval for answer grounding.",
+        "Google Gemini API integration with streamed token output.",
+        "Edge deployment on Cloudflare Workers.",
+      ],
+      role: "Full Stack & AI Engineer",
+      category: "AI & Full-Stack",
+    },
   },
   {
     number: "03",
-    title: "Identity Service",
+    slug: "divxidentity",
+    title: "divxidentity",
     subtitle: "Microservice × Backend",
+    // TODO: Add screenshot/demo media in public/images/ or public/videos/ when ready
+    // TODO: Add verified measurable outcomes after preparing copy
     description:
       "Open-source Email OTP authentication microservice built with Fastify, Bun, Prisma, and PostgreSQL.",
     tags: ["Fastify", "Bun", "Prisma", "PostgreSQL", "TypeScript"],
-    media: "/images/identity-service.png", // TODO: replace with your actual image path or gif
     color: "#6366f1",
-    link: "https://github.com/divyanshu3020", // TODO: replace with exact repo URL
+    link: "https://github.com/divyanshu3020/Identity-service",
+    linkLabel: "GitHub Repository",
     span: "third",
+    caseStudy: {
+      overview:
+        "A standalone, open-source Email OTP authentication microservice (divxidentity) designed to be plugged into web apps without rebuilding passwordless verification flows from scratch.",
+      focus: [
+        "Passwordless Email OTP generation, validation, and lifecycle management.",
+        "Lightweight HTTP API layer powered by Fastify running on the Bun runtime.",
+        "Relational persistence and type-safe schema access using Prisma and PostgreSQL.",
+      ],
+      architecture: [
+        "Fastify TypeScript API executed on Bun.",
+        "Prisma ORM managing OTP and user verification records in PostgreSQL.",
+        "Reusable microservice boundary suitable for multi-app auth integration.",
+      ],
+      role: "Backend Engineer",
+      category: "Backend & Infrastructure",
+    },
   },
   {
     number: "04",
+    slug: "izara-ai",
     title: "IZARA-AI",
     subtitle: "AI × Dev",
     description:
       "A minimalist, fast, and lightweight web app where you set mood and persona to resolve your queries.",
     tags: ["React", "Express", "Gemini API", "Tailwind"],
     media: gifs.gif5,
+    mediaAlt: "IZARA-AI minimalist persona-based AI chat web app preview",
     color: "#10b981",
     link: "https://github.com/divyanshu3020/IZARA-AI",
+    linkLabel: "GitHub Repository",
     span: "third",
+    caseStudy: {
+      overview:
+        "A fast, distraction-free AI query assistant where users configure mood and persona parameters to shape how responses are framed and delivered.",
+      focus: [
+        "Persona and mood customization to tailor AI output style.",
+        "Minimalist interface built for speed and clarity.",
+        "Lightweight full-stack request flow connecting React frontend to Gemini API.",
+      ],
+      architecture: [
+        "React and Tailwind CSS client interface.",
+        "Express server handling API proxying and prompt construction.",
+        "Google Gemini API for response generation.",
+      ],
+      role: "Full Stack Developer",
+      category: "AI & Full-Stack",
+    },
   },
   {
     number: "05",
+    slug: "d-bank",
     title: "D-Bank",
     subtitle: "Blockchain × Dev",
     description:
       "A decentralized banking app built with Motoko and deployed on the DFINITY Internet Computer.",
     tags: ["Motoko", "ICP", "DFX", "React"],
     media: "/images/dapp.png",
+    mediaAlt: "D-Bank decentralized banking application on Internet Computer",
     color: "#c084fc",
     link: "https://github.com/divyanshu3020/Web3-blockchain-banking-DApp",
+    linkLabel: "GitHub Repository",
     span: "third",
+    caseStudy: {
+      overview:
+        "A decentralized banking dApp exploring on-chain balance management and smart-contract execution using Motoko on the DFINITY Internet Computer (ICP).",
+      focus: [
+        "On-chain banking logic written as Motoko canisters.",
+        "Local and canister deployment workflows managed with DFX.",
+        "React frontend interacting directly with deployed ICP canisters.",
+      ],
+      architecture: [
+        "Motoko canister smart contract storing account state.",
+        "DFINITY Internet Computer (ICP) runtime and DFX toolchain.",
+        "React web UI for user actions and balance updates.",
+      ],
+      role: "Blockchain & Frontend Developer",
+      category: "Web3",
+    },
   },
   {
     number: "06",
+    slug: "signbridge",
     title: "SignBridge",
     subtitle: "Communication × Design",
     description:
       "Real-time sign language detection concept backed by UX research to bridge deaf and hearing communities.",
     tags: ["Figma", "UX Research", "UI Design"],
     media: gifs.gif10,
+    mediaAlt: "SignBridge sign language communication UX concept preview",
     color: "#fb923c",
     link: "https://www.figma.com/design/a6VCNhB0LH8250bUB2XQvI/SHOWCASE?node-id=0-1&t=zZbVTAKwuRvHSwxl-1",
+    linkLabel: "Figma Showcase",
     span: "third",
+    caseStudy: {
+      overview:
+        "A UX research-driven product concept focused on real-time sign language detection to improve everyday communication between deaf and hearing communities.",
+      focus: [
+        "Accessibility-first interaction design grounded in user research.",
+        "Clear visual hierarchy designed for fast comprehension during live communication.",
+        "End-to-end interface concepts and flows created in Figma.",
+      ],
+      architecture: [
+        "UX research defining core communication friction points.",
+        "Wireframes and high-fidelity UI screens in Figma.",
+      ],
+      role: "UI/UX Designer",
+      category: "UI/UX Design",
+    },
   },
   {
     number: "07",
+    slug: "tutor-platform",
     title: "Tutor Platform",
     subtitle: "EdTech × Design",
     description:
       "End-to-end UX connecting students with nearby tutors — from onboarding flows to tutor profiles.",
     tags: ["Figma", "Prototyping", "UX Research"],
     media: gifs.gif12,
+    mediaAlt: "Tutor Platform EdTech onboarding and profile UX design preview",
     color: "#38bdf8",
     link: "https://www.figma.com/design/a6VCNhB0LH8250bUB2XQvI/SHOWCASE?node-id=0-1&t=zZbVTAKwuRvHSwxl-1",
+    linkLabel: "Figma Showcase",
     span: "third",
+    caseStudy: {
+      overview:
+        "An end-to-end EdTech UX design case study helping students discover and connect with nearby tutors through structured onboarding and clear tutor profiles.",
+      focus: [
+        "Streamlined onboarding flows reducing friction for new students.",
+        "Information-rich yet scannable tutor profile layouts.",
+        "Interactive prototypes validating core discovery journeys.",
+      ],
+      architecture: [
+        "User flows, wireframes, and component systems in Figma.",
+        "Clickable prototypes covering discovery-to-connection workflows.",
+      ],
+      role: "UI/UX Designer",
+      category: "UI/UX Design",
+    },
   },
   {
     number: "08",
+    slug: "easy-to-live",
     title: "Easy To Live",
     subtitle: "Design × Dev",
     description:
       "Elegant, minimal landing page designed and built for a real estate client.",
     tags: ["React", "Tailwind", "JavaScript"],
     media: gifs.gif3,
+    mediaAlt: "Easy To Live minimal real estate landing page preview",
     color: "#facc15",
     link: "https://github.com/divyanshu3020/easytolive-frontend",
+    linkLabel: "GitHub Repository",
     span: "third",
+    caseStudy: {
+      overview:
+        "A clean, minimal real estate landing page designed and implemented end-to-end to present listings and brand positioning with visual clarity.",
+      focus: [
+        "Clean editorial layout focused on readability and visual trust.",
+        "Responsive sections tailored for both desktop and mobile visitors.",
+        "Fast, lightweight React and Tailwind CSS implementation.",
+      ],
+      architecture: [
+        "Component-driven React frontend.",
+        "Tailwind CSS styling system for rapid, consistent UI delivery.",
+      ],
+      role: "Designer & Frontend Developer",
+      category: "Frontend",
+    },
   },
 ];
+
+export function getProjectBySlug(slug: string): ProjectItem | undefined {
+  return projects.find((project) => project.slug === slug);
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ADD OR EDIT TOOLKIT / SKILLS GROUPS HERE

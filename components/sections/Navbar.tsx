@@ -23,7 +23,7 @@ export default function Navbar() {
           <Link href="/" className="flex items-center shrink-0" aria-label="Home">
             <Image
               src="/images/dori.png"
-              alt="Dixen logo"
+              alt="Divv the Dev logo"
               width={44}
               height={44}
               priority

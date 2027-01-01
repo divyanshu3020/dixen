@@ -140,7 +140,7 @@ function LiquidWordmark() {
         className="w-full h-[210px] sm:h-[260px] md:h-[300px] block"
       >
         <defs>
-          <clipPath id="dixen-clip">
+          <clipPath id="divv-clip">
             <text
               x="500"
               y="188"
@@ -149,15 +149,15 @@ function LiquidWordmark() {
               fontSize="215"
               letterSpacing="12"
             >
-              DIXEN
+              DIVV
             </text>
           </clipPath>
-          <linearGradient id="dixen-wave-grad-1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="divv-wave-grad-1" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#6b21a8" />
             <stop offset="50%" stopColor="#a855f7" />
             <stop offset="100%" stopColor="#6b21a8" />
           </linearGradient>
-          <linearGradient id="dixen-wave-grad-2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="divv-wave-grad-2" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#ffffff" stopOpacity="0.35" />
             <stop offset="50%" stopColor="#e4e4e7" stopOpacity="0.55" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0.35" />
@@ -176,11 +176,11 @@ function LiquidWordmark() {
           stroke="rgba(255,255,255,0.2)"
           strokeWidth="1.8"
         >
-          DIXEN
+          DIVV
         </text>
 
-        {/* Fluid liquid layers clipped inside DIXEN */}
-        <g clipPath="url(#dixen-clip)">
+        {/* Fluid liquid layers clipped inside DIVV */}
+        <g clipPath="url(#divv-clip)">
           {/* Back wave */}
           <g
             style={{
@@ -189,7 +189,7 @@ function LiquidWordmark() {
           >
             <path
               d="M0 112 Q 125 82 250 112 T 500 112 T 750 112 T 1000 112 T 1250 112 T 1500 112 T 1750 112 T 2000 112 V 260 H 0 Z"
-              fill="url(#dixen-wave-grad-2)"
+              fill="url(#divv-wave-grad-2)"
             />
           </g>
 
@@ -201,7 +201,7 @@ function LiquidWordmark() {
           >
             <path
               d="M0 124 Q 125 152 250 124 T 500 124 T 750 124 T 1000 124 T 1250 124 T 1500 124 T 1750 124 T 2000 124 V 260 H 0 Z"
-              fill="url(#dixen-wave-grad-1)"
+              fill="url(#divv-wave-grad-1)"
               opacity="0.92"
             />
           </g>
@@ -286,8 +286,10 @@ export default function Footer() {
             const labels = ["No vibe", "Meh", "Fire", "Dead", "King"];
             setVibeCounts(
               labels.map(
-                (label) =>
-                  data.data?.find((v) => v.vibe_type === label)?.count ?? 0
+                (label, idx) =>
+                  data.data?.find(
+                    (v) => v.vibe_type === label || v.vibe_type === VIBES[idx].label
+                  )?.count ?? 0
               )
             );
           }
@@ -563,7 +565,7 @@ export default function Footer() {
           "radial-gradient(ellipse 65% 40% at 50% 100%, rgba(168,85,247,0.1), transparent 70%), #070709",
       }}
     >
-      {/* Giant fluid-wave DIXEN layered softly behind the footer (takes zero layout space) */}
+      {/* Giant fluid-wave DIVV layered softly behind the footer (takes zero layout space) */}
       <LiquidWordmark />
 
       <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-8 pt-12 pb-7">

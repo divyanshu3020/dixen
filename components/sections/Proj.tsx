@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { projects, type ProjectItem } from "@/data/portfolio";
 import { findSkillIcon } from "@/lib/skillIcons";
 import VideoWithFallback from "@/components/ui/videoWithFallback";
@@ -22,12 +23,13 @@ function getBentoSpan(project: ProjectItem): string {
 }
 
 function ProjectCard({ project }: { project: ProjectItem }) {
-  const isVideo = project.media.endsWith(".mp4");
+  const isVideo = Boolean(project.media?.endsWith(".mp4"));
   const [mediaFailed, setMediaFailed] = useState(false);
   const [mobilePreview, setMobilePreview] = useState(false);
   const canReveal = !mediaFailed && Boolean(project.media);
   const isTopRow = project.span === "wide" || project.span === "medium";
   const showMediaOnly = canReveal && mobilePreview;
+  const caseStudyHref = `/projects/${project.slug}`;
 
   return (
     <div
@@ -47,13 +49,13 @@ function ProjectCard({ project }: { project: ProjectItem }) {
               : "opacity-35 md:group-hover:opacity-100"
         }`}
       >
-        {canReveal ? (
+        {canReveal && project.media ? (
           isVideo ? (
             <VideoWithFallback src={project.media} opacity={1} />
           ) : (
             <Image
               src={project.media}
-              alt={project.title}
+              alt={project.mediaAlt ?? project.title}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 45vw"
               className="object-cover"
@@ -92,12 +94,10 @@ function ProjectCard({ project }: { project: ProjectItem }) {
         }}
       />
 
-      {/* Full-card link sits behind interactive buttons */}
-      <a
-        href={project.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Open ${project.title}`}
+      {/* Full-card link routes to the dedicated case-study page */}
+      <Link
+        href={caseStudyHref}
+        aria-label={`Read ${project.title} case study`}
         className="absolute inset-0 z-[5]"
       />
 
@@ -123,15 +123,13 @@ function ProjectCard({ project }: { project: ProjectItem }) {
                 Info
               </button>
             )}
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href={caseStudyHref}
               className="px-3 py-1 rounded-full bg-black/75 backdrop-blur-sm border border-white/15 font-sans text-xs font-semibold"
               style={{ color: project.color }}
             >
-              View ↗
-            </a>
+              Case study →
+            </Link>
           </div>
         </div>
       )}
@@ -223,7 +221,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
             className="font-sans text-xs font-semibold group-hover:translate-x-0.5 transition-transform shrink-0"
             style={{ color: project.color }}
           >
-            View ↗
+            Case study →
           </span>
         </div>
       </div>

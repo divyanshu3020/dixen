@@ -127,11 +127,11 @@ export default function Hero() {
 
         {/* Clear scannable role + concise bio */}
         <p className="font-sans text-white/90 text-base sm:text-lg font-medium mt-4">
-          Full Stack Engineer &amp; UI/UX Designer
+          Full Stack Software Engineer &amp; UI/UX Designer
         </p>
         <p className="font-sans text-white/55 text-sm leading-relaxed max-w-md mt-2">
-          Shipping fast web apps, backend systems, and sharp interfaces with
-          TypeScript, Next.js, and Figma.
+          Building scalable web apps, backend systems, and AI/RAG tools with
+          TypeScript, Next.js, Fastify, and Figma.
         </p>
 
         {/* Primary CTAs */}
@@ -141,6 +141,14 @@ export default function Hero() {
             className="px-6 py-2.5 rounded-full text-sm font-sans font-semibold bg-white text-black hover:bg-purple-200 transition-colors"
           >
             View Projects
+          </a>
+          <a
+            href="/sept_2026_cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-5 py-2.5 rounded-full text-sm font-sans font-medium border border-white/20 text-white/85 hover:text-white hover:border-purple-400/70 transition-colors"
+          >
+            Resume ↗
           </a>
           <a
             href="#contact"

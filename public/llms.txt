@@ -1,0 +1,32 @@
+# Divyanshu Singh (Divv / Divv the Dev)
+
+> Full Stack Software Engineer (SDE-1) & UI/UX Designer building scalable web apps, backend microservices, AI/RAG tools, and product interfaces with TypeScript, Next.js, Fastify, PostgreSQL, and Figma.
+
+- Website: https://dixen.vercel.app
+- Stage Name: Divv the Dev (nickname: Divv)
+- Project Naming Convention: `divx*` (e.g. `divxurlshortner`, `divxrag`, `divxidentity`)
+- Resume (PDF): https://dixen.vercel.app/sept_2026_cv.pdf
+- Email: divyanshus068@gmail.com
+- GitHub: https://github.com/divyanshu3020
+- LinkedIn: https://linkedin.com/in/divyanshu3020
+- X: https://x.com/Divyans25218905
+- Figma Showcase: https://www.figma.com/design/a6VCNhB0LH8250bUB2XQvI/SHOWCASE?node-id=0-1&t=zZbVTAKwuRvHSwxl-1
+
+## Current Role
+
+- Software Development Engineer (SDE-1) at Cladbe / Property.new (Full-time, Apr 2026 – Present). Owning end-to-end feature delivery across backend APIs, database schemas, media pipelines, and production Next.js surfaces.
+
+## Projects
+
+- [divxurlshortner](https://dixen.vercel.app/projects/divxurlshortner): Split-service URL shortener using Snowflake Base62 IDs, ScyllaDB, Redis, Nginx gateway, Docker Compose on GCP, and Cloudflare Workers frontend. Live: https://url-frontend.divyanshus068.workers.dev/
+- [divxrag](https://dixen.vercel.app/projects/divxrag): Cloudflare-deployed PDF Q&A utility with client-side PDF parsing, chunking, embeddings, configurable top-K vector search, and streaming Gemini responses. Live: https://divxrag.divyanshus068.workers.dev/
+- [divxidentity](https://dixen.vercel.app/projects/divxidentity): Open-source Email OTP authentication microservice built with Fastify, Bun, Prisma, and PostgreSQL. Repo: https://github.com/divyanshu3020/Identity-service
+- [IZARA-AI](https://dixen.vercel.app/projects/izara-ai): Minimalist persona- and mood-based AI query web app using React, Express, Gemini API, and Tailwind CSS.
+- [D-Bank](https://dixen.vercel.app/projects/d-bank): Decentralized banking app built with Motoko and deployed on the DFINITY Internet Computer.
+- [SignBridge](https://dixen.vercel.app/projects/signbridge): Real-time sign language detection UX research and UI design concept in Figma.
+- [Tutor Platform](https://dixen.vercel.app/projects/tutor-platform): End-to-end EdTech UX connecting students with nearby tutors.
+- [Easy To Live](https://dixen.vercel.app/projects/easy-to-live): Minimal real estate landing page designed and built with React and Tailwind CSS.
+
+## Extended Context
+
+- Full structured profile: https://dixen.vercel.app/llms-full.txt
