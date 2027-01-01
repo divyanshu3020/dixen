@@ -126,6 +126,10 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 PDF · 54 KB · opens instantly
               </p>
             </div>
+            <p className="font-sans text-[11px] text-white/50 leading-relaxed max-w-xs">
+              My resume is tailored to the role I&apos;m applying for. This
+              portfolio holds the complete record of my work and experience.
+            </p>
             <div className="w-full flex flex-col gap-2.5 mt-1">
               <a
                 href={RESUME_PATH}
@@ -194,6 +198,12 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             </object>
           </div>
         )}
+        <div className="px-4 sm:px-5 py-2 border-t border-white/10 bg-[#07070a] text-center shrink-0">
+          <p className="font-sans text-[11px] text-white/45">
+            My resume is tailored to the role I&apos;m applying for. This
+            portfolio is the complete record of my projects and experience.
+          </p>
+        </div>
       </div>
     </div>
   );

@@ -95,13 +95,15 @@ export default function Hero() {
           />
         </div>
 
-        {/* Quiet current-role kicker */}
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/50 mb-3 inline-flex items-center gap-2">
+        {/* Quiet current-role + canonical brand kicker */}
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/50 mb-3 inline-flex flex-wrap items-center justify-center gap-2">
           <span
             className="w-1.5 h-1.5 rounded-full bg-purple-400"
             style={{ animation: "neonPulse 2.4s ease-in-out infinite" }}
           />
-          SDE-1 @ Cladbe / Property.new
+          <span>Divv the Dev</span>
+          <span className="text-white/25">·</span>
+          <span>SDE-1 @ Cladbe / Property.new</span>
         </p>
 
         {/* Handwritten starter + crisp display name */}
@@ -127,10 +129,10 @@ export default function Hero() {
 
         {/* Clear scannable role + concise bio */}
         <p className="font-sans text-white/90 text-base sm:text-lg font-medium mt-4">
-          Full Stack Software Engineer &amp; UI/UX Designer
+          Full Stack Developer
         </p>
         <p className="font-sans text-white/55 text-sm leading-relaxed max-w-md mt-2">
-          Building scalable web apps, backend systems, and AI/RAG tools with
+          Building scalable web apps, backend microservices, and AI/RAG tools with
           TypeScript, Next.js, Fastify, and Figma.
         </p>
 

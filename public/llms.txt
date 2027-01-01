@@ -1,20 +1,26 @@
-# Divyanshu Singh (Divv / Divv the Dev)
+# Divyanshu Singh — Divv the Dev
 
 > Full Stack Software Engineer (SDE-1) & UI/UX Designer building scalable web apps, backend microservices, AI/RAG tools, and product interfaces with TypeScript, Next.js, Fastify, PostgreSQL, and Figma.
 
+- Real Name: Divyanshu Singh
+- Stage Name: Divv the Dev
 - Website: https://dixen.vercel.app
-- Stage Name: Divv the Dev (nickname: Divv)
 - Project Naming Convention: `divx*` (e.g. `divxurlshortner`, `divxrag`, `divxidentity`)
-- Resume (PDF): https://dixen.vercel.app/sept_2026_cv.pdf
+- Resume (PDF): https://dixen.vercel.app/sept_2026_cv.pdf (tailored subset; this site is the complete record)
 - Email: divyanshus068@gmail.com
 - GitHub: https://github.com/divyanshu3020
 - LinkedIn: https://linkedin.com/in/divyanshu3020
 - X: https://x.com/Divyans25218905
 - Figma Showcase: https://www.figma.com/design/a6VCNhB0LH8250bUB2XQvI/SHOWCASE?node-id=0-1&t=zZbVTAKwuRvHSwxl-1
 
-## Current Role
+## Experience Deep Dives
 
-- Software Development Engineer (SDE-1) at Cladbe / Property.new (Full-time, Apr 2026 – Present). Owning end-to-end feature delivery across backend APIs, database schemas, media pipelines, and production Next.js surfaces.
+- [SDE-1 at Cladbe / Property.new](https://dixen.vercel.app/experience/cladbe-property-new-sde1) (Apr 2026 – Present, Full-time) — 90% payload cut (18.5 MB → 1.8 MB), 79% main-thread cut, RSC migration, 40+ lazy-loaded modals, Cloudflare R2 signed URL pipeline, DB-side stats aggregation.
+- [Full Stack Developer Intern at Cladbe / Property.new](https://dixen.vercel.app/experience/cladbe-property-new-intern) (Jan 2026 – Mar 2026)
+- [Shopify Developer Intern at Ellemora](https://dixen.vercel.app/experience/ellemora-shopify-intern) (Dec 2025 – Jan 2026)
+- [Full Stack Developer (Volunteer) at Ethical Learner](https://dixen.vercel.app/experience/ethical-learner-volunteer) (Dec 2025 – Jun 2026, Remote)
+- [Full Stack Developer Intern at EVO-A Pvt. Limited](https://dixen.vercel.app/experience/evo-a-fullstack-intern) (Jun 2025 – Nov 2025)
+- [UI/UX Designer Intern at EVO-A Pvt. Limited](https://dixen.vercel.app/experience/evo-a-uiux-intern) (Apr 2025 – Jun 2025)
 
 ## Projects
 

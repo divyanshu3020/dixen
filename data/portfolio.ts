@@ -11,16 +11,37 @@ export interface SkillGroup {
   items: SkillItem[];
 }
 
+export interface ExperienceTimelineStep {
+  phase: string;
+  title: string;
+  detail: string;
+  tags: string[];
+}
+
 export interface ExperienceItem {
+  slug: string;
   role: string;
   company: string;
+  /** Clickable company website links (supports dual names like Cladbe / Property.new) */
+  companyLinks?: { label: string; url: string }[];
   period: string;
   location: string;
   type?: "Full-time" | "Internship" | "Contract" | "Volunteer";
   current?: boolean;
   description: string;
+  /** Optional concise bullet highlights (verified outcomes & production work) */
+  highlights?: string[];
   tags: string[];
   color: string;
+  /** Detailed breakdown rendered on /experience/[slug] */
+  detail: {
+    overview: string;
+    metrics?: { value: string; label: string; sub?: string }[];
+    timeline: ExperienceTimelineStep[];
+    /** Optional diagram/image slots for request lifecycle or component mapping */
+    diagramNote?: string;
+    methodologyNote?: string;
+  };
 }
 
 export interface ProjectLink {
@@ -52,6 +73,17 @@ export interface ProjectItem {
     overview: string;
     focus: string[];
     architecture: string[];
+    /** Optional linear architecture flow steps rendered as a diagram */
+    flow?: string[];
+    /** Optional honest scope breakdown (objective, implemented, out of scope, production next steps) */
+    scope?: {
+      objective: string;
+      implemented: string[];
+      outOfScope: string[];
+      productionConsiderations: string[];
+    };
+    /** Optional honest note on verification, benchmarks, and pending measurements */
+    verificationNote?: string;
     role: string;
     category: "Backend & Infrastructure" | "AI & Full-Stack" | "Web3" | "UI/UX Design" | "Frontend";
   };
@@ -62,15 +94,25 @@ export interface ProjectItem {
 // ─────────────────────────────────────────────────────────────────────────────
 export const experiences: ExperienceItem[] = [
   {
+    slug: "cladbe-property-new-sde1",
     role: "Software Development Engineer (SDE-1)",
     company: "Cladbe / Property.new",
+    companyLinks: [
+      { label: "Cladbe", url: "https://cladbe.com" },
+      { label: "Property.new", url: "https://property.new" },
+    ],
     period: "Apr 2026 – Present",
     location: "On-site",
     type: "Full-time",
     current: true,
-    // TODO: Add verified measurable outcomes/impact metrics after preparing copy
+    // TODO: Add measurement baseline/methodology note for the 90% and 79% reductions
     description:
       "Converted from intern to full-time SDE-1. Owning end-to-end feature delivery across backend APIs, database schemas, media pipelines, and production Next.js surfaces while coordinating deployments and caching behavior.",
+    highlights: [
+      "Cut network payload by 90% (18.5 MB → 1.8 MB) and main-thread execution by 79% through React Server Components migration and lazy-loading 40+ UI modals.",
+      "Built a custom Cloudflare R2 media pipeline with signed URLs and Imgproxy / Bunny.net integration.",
+      "Moved heavy property statistics and aggregations into database-side calculations and consolidated API calls.",
+    ],
     tags: [
       "TypeScript",
       "Next.js",
@@ -80,10 +122,51 @@ export const experiences: ExperienceItem[] = [
       "Docker",
     ],
     color: "#14b8a6",
+    detail: {
+      overview:
+        "Converted from a full-stack internship into a full-time SDE-1 role owning production feature delivery across Property.new's Next.js frontend, backend APIs, PostgreSQL schemas, and media delivery infrastructure.",
+      metrics: [
+        { value: "90%", label: "Network Payload Cut", sub: "18.5 MB → 1.8 MB" },
+        { value: "79%", label: "Main-Thread Exec Cut", sub: "Browser JS work" },
+        { value: "40+", label: "Lazy-Loaded Modals", sub: "RSC migration" },
+      ],
+      timeline: [
+        {
+          phase: "01 · Frontend Perf",
+          title: "React Server Components & Modal Lazy-Loading",
+          detail:
+            "Migrated heavy client-rendered surfaces to React Server Components and lazy-loaded 40+ UI modals to dramatically shrink initial network payloads and main-thread JavaScript execution.",
+          tags: ["Next.js", "React", "TypeScript"],
+        },
+        {
+          phase: "02 · Media Infra",
+          title: "Cloudflare R2 Pipeline & Signed URL Delivery",
+          detail:
+            "Built a custom media pipeline on Cloudflare R2 with signed URLs paired with Imgproxy and Bunny.net integration for optimized production asset delivery.",
+          tags: ["Cloudflare", "Docker"],
+        },
+        {
+          phase: "03 · Backend & Data",
+          title: "DB-Side Statistics & API Consolidation",
+          detail:
+            "Consolidated fragmented API calls and shifted heavy property statistics calculations into database-side aggregations, reducing client-side processing and payload overhead.",
+          tags: ["Fastify", "PostgreSQL", "TypeScript"],
+        },
+      ],
+      diagramNote:
+        "Add request lifecycle, R2 signed-URL media flow, and RSC component-mapping diagrams here when ready.",
+      methodologyNote:
+        "Performance figures (90% network payload reduction from 18.5 MB → 1.8 MB and 79% main-thread execution reduction) are reported from production optimization work as noted in the resume. TODO: Add exact DevTools / Lighthouse baseline conditions and measurement dates.",
+    },
   },
   {
+    slug: "cladbe-property-new-intern",
     role: "Full Stack Developer Intern",
     company: "Cladbe / Property.new",
+    companyLinks: [
+      { label: "Cladbe", url: "https://cladbe.com" },
+      { label: "Property.new", url: "https://property.new" },
+    ],
     period: "Jan 2026 – Mar 2026",
     location: "On-site",
     type: "Internship",
@@ -99,10 +182,39 @@ export const experiences: ExperienceItem[] = [
       "Docker",
     ],
     color: "#0d9488",
+    detail: {
+      overview:
+        "Initial internship at Cladbe / Property.new focused on turning Figma designs into production Next.js interfaces, integrating CMS and map APIs, and supporting Dockerized CI/CD and Cloudflare caching workflows — leading directly to a full-time SDE-1 conversion.",
+      timeline: [
+        {
+          phase: "01 · UI Delivery",
+          title: "Figma-to-Production Next.js Surfaces",
+          detail:
+            "Translated Figma specs into responsive production views built with Next.js, React, Tailwind CSS, and Framer Motion.",
+          tags: ["Next.js", "React", "Tailwind CSS"],
+        },
+        {
+          phase: "02 · Integrations",
+          title: "Google Maps API & Payload Headless CMS",
+          detail:
+            "Connected interactive Google Maps views and Payload Headless CMS content flows to power dynamic property pages.",
+          tags: ["Node.js", "Express", "Payload CMS"],
+        },
+        {
+          phase: "03 · Delivery Ops",
+          title: "Dockerized Services, CI/CD & CDN Caching",
+          detail:
+            "Contributed to Dockerized service setup, automated CI/CD checks, and Cloudflare CDN caching rules for production releases.",
+          tags: ["Docker"],
+        },
+      ],
+    },
   },
   {
+    slug: "ellemora-shopify-intern",
     role: "Shopify Developer Intern",
     company: "Ellemora",
+    companyLinks: [{ label: "Ellemora", url: "https://ellemora.com/" }],
     period: "Dec 2025 – Jan 2026",
     location: "On-site",
     type: "Internship",
@@ -110,10 +222,34 @@ export const experiences: ExperienceItem[] = [
       "Built and refined Shopify storefront sections using Liquid templates and theme customization, focusing on mobile responsiveness, cleaner layout hierarchy, and storefront load performance.",
     tags: ["Shopify", "Liquid", "JavaScript", "HTML", "CSS"],
     color: "#a855f7",
+    detail: {
+      overview:
+        "Focused storefront engineering internship improving Ellemora's Shopify theme with custom Liquid sections, cleaner visual hierarchy, and mobile-first responsiveness.",
+      timeline: [
+        {
+          phase: "01 · Theme Build",
+          title: "Custom Liquid Storefront Sections",
+          detail:
+            "Built reusable Shopify sections and customized theme templates using Liquid, HTML, CSS, and JavaScript.",
+          tags: ["Shopify", "Liquid", "JavaScript"],
+        },
+        {
+          phase: "02 · UX & Perf",
+          title: "Mobile Responsiveness & Storefront Polish",
+          detail:
+            "Refined layout hierarchy across breakpoints and streamlined storefront markup to improve perceived load speed.",
+          tags: ["HTML", "CSS"],
+        },
+      ],
+    },
   },
   {
+    slug: "ethical-learner-volunteer",
     role: "Full Stack Developer (Volunteer)",
     company: "Ethical Learner",
+    companyLinks: [
+      { label: "Ethical Learner", url: "https://ethicallearner.com/" },
+    ],
     period: "Dec 2025 – Jun 2026",
     location: "Remote",
     type: "Volunteer",
@@ -122,10 +258,39 @@ export const experiences: ExperienceItem[] = [
       "Volunteered to build user and admin dashboards, live class scheduling workflows, subscription handling, and Edge JWT authentication for learning flows.",
     tags: ["Next.js", "TypeScript", "Edge JWT", "Tailwind CSS"],
     color: "#f59e0b",
+    detail: {
+      overview:
+        "Remote volunteer full-stack work supporting an EdTech platform with dashboards, live class scheduling, subscription workflows, and edge-compatible authentication.",
+      timeline: [
+        {
+          phase: "01 · Dashboards",
+          title: "User & Admin Learning Dashboards",
+          detail:
+            "Built role-aware user and admin dashboards to manage learning content, students, and course operations.",
+          tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+        },
+        {
+          phase: "02 · Workflows",
+          title: "Live Class Scheduling & Subscriptions",
+          detail:
+            "Implemented live class scheduling flows and subscription handling integrated into core platform journeys.",
+          tags: ["Next.js", "TypeScript"],
+        },
+        {
+          phase: "03 · Auth",
+          title: "Edge JWT Authentication",
+          detail:
+            "Implemented Edge-compatible JWT authentication protecting learning routes and user sessions.",
+          tags: ["Edge JWT", "TypeScript"],
+        },
+      ],
+    },
   },
   {
+    slug: "evo-a-fullstack-intern",
     role: "Full Stack Developer Intern",
     company: "EVO-A Pvt. Limited",
+    companyLinks: [{ label: "EVO-A Pvt. Limited", url: "https://www.evoa.co.in/" }],
     period: "Jun 2025 – Nov 2025",
     location: "Hybrid",
     type: "Internship",
@@ -133,10 +298,39 @@ export const experiences: ExperienceItem[] = [
       "Led frontend delivery for 021-AI and implemented real-time chat flows with streaming responses and multi-role AI states. Iterated on prompt structure and Gemini API integration to make outputs more consistent.",
     tags: ["Next.js", "TypeScript", "Supabase", "Gemini API", "Node.js"],
     color: "#38bdf8",
+    detail: {
+      overview:
+        "Transitioned from UI/UX design intern to full-stack developer intern at EVO-A, leading frontend delivery for 021-AI and building streaming AI chat experiences backed by Supabase and Google Gemini.",
+      timeline: [
+        {
+          phase: "01 · Frontend Lead",
+          title: "Led 021-AI Frontend Delivery",
+          detail:
+            "Owned core Next.js and TypeScript frontend screens for 021-AI, translating product designs into interactive production UI.",
+          tags: ["Next.js", "TypeScript"],
+        },
+        {
+          phase: "02 · Streaming AI",
+          title: "Real-Time Streaming Chat & Multi-Role States",
+          detail:
+            "Implemented streaming chat flows with multi-role AI states so responses appeared progressively with clear state transitions.",
+          tags: ["Gemini API", "Node.js"],
+        },
+        {
+          phase: "03 · Quality & Data",
+          title: "Prompt Iteration & Supabase Integration",
+          detail:
+            "Iterated on prompt structures for more consistent Gemini API outputs while wiring up Supabase-backed persistence.",
+          tags: ["Supabase", "Gemini API"],
+        },
+      ],
+    },
   },
   {
+    slug: "evo-a-uiux-intern",
     role: "UI/UX Designer Intern",
     company: "EVO-A Pvt. Limited",
+    companyLinks: [{ label: "EVO-A Pvt. Limited", url: "https://www.evoa.co.in/" }],
     period: "Apr 2025 – Jun 2025",
     location: "On-site",
     type: "Internship",
@@ -144,8 +338,32 @@ export const experiences: ExperienceItem[] = [
       "Put together core Figma components, user flows, and clickable prototypes for early product screens—giving me practical context on component states before moving into code.",
     tags: ["Figma", "UX Research", "UI Design", "Wireframing", "Prototyping"],
     color: "#818cf8",
+    detail: {
+      overview:
+        "My starting role at EVO-A, establishing component systems, user flows, and interactive prototypes in Figma — building the design intuition that now informs my frontend engineering work.",
+      timeline: [
+        {
+          phase: "01 · Research & Flows",
+          title: "Wireframing & Core User Flows",
+          detail:
+            "Mapped out early product screens and user journeys to clarify navigation and edge cases before UI polish.",
+          tags: ["UX Research", "Wireframing"],
+        },
+        {
+          phase: "02 · Design System",
+          title: "Reusable Figma Components & Prototypes",
+          detail:
+            "Built reusable Figma components and clickable prototypes documenting interactive states ahead of engineering handoff.",
+          tags: ["Figma", "UI Design", "Prototyping"],
+        },
+      ],
+    },
   },
 ];
+
+export function getExperienceBySlug(slug: string): ExperienceItem | undefined {
+  return experiences.find((exp) => exp.slug === slug);
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ADD NEW PROJECT ENTRIES HERE
@@ -193,6 +411,16 @@ export const projects: ProjectItem[] = [
         "ScyllaDB for durable high-throughput URL mappings and Redis for hot-key caching.",
         "Packaged with Docker Compose and deployed on Google Cloud Platform (GCP).",
       ],
+      flow: [
+        "Client",
+        "Cloudflare Workers (url-frontend)",
+        "Nginx Gateway",
+        "Fastify Generation / Resolver Services",
+        "Redis Hot-Key Cache",
+        "ScyllaDB Storage",
+      ],
+      verificationNote:
+        "Live app and all three microservice repositories are linked below for inspection. Formal load-test benchmarks (p50/p95/p99 redirect latency, cache hit ratio, RPS) have not been published yet and will be added once measured reproducibly.",
       role: "Backend & Infrastructure Engineer",
       category: "Backend & Infrastructure",
     },
@@ -231,6 +459,16 @@ export const projects: ProjectItem[] = [
         "Google Gemini API integration with streamed token output.",
         "Edge deployment on Cloudflare Workers.",
       ],
+      flow: [
+        "PDF Upload",
+        "Client-Side Parsing & Chunking",
+        "Embeddings",
+        "Top-K Vector Search",
+        "Streaming Gemini API",
+        "Grounded Answer UI",
+      ],
+      verificationNote:
+        "Live deployment on Cloudflare Workers and source repository are linked below. Formal retrieval evaluation metrics (recall@K, latency, token cost per query) have not been benchmarked yet.",
       role: "Full Stack & AI Engineer",
       category: "AI & Full-Stack",
     },
@@ -254,14 +492,41 @@ export const projects: ProjectItem[] = [
         "A standalone, open-source Email OTP authentication microservice (divxidentity) designed to be plugged into web apps without rebuilding passwordless verification flows from scratch.",
       focus: [
         "Passwordless Email OTP generation, validation, and lifecycle management.",
+        "Protected with IP rate limiting and Helmet security headers.",
         "Lightweight HTTP API layer powered by Fastify running on the Bun runtime.",
         "Relational persistence and type-safe schema access using Prisma and PostgreSQL.",
       ],
       architecture: [
-        "Fastify TypeScript API executed on Bun.",
+        "Fastify TypeScript API executed on Bun with Helmet headers and IP rate limiting.",
         "Prisma ORM managing OTP and user verification records in PostgreSQL.",
         "Reusable microservice boundary suitable for multi-app auth integration.",
       ],
+      flow: [
+        "Client App",
+        "IP Rate Limit & Helmet",
+        "Fastify OTP API (Bun)",
+        "Prisma ORM",
+        "PostgreSQL",
+      ],
+      scope: {
+        objective:
+          "Built to implement a reusable, standalone Email OTP authentication microservice — separating authentication concerns from individual apps and exploring Fastify, Bun, Prisma, and PostgreSQL.",
+        implemented: [
+          "Email-based OTP authentication API flows.",
+          "Relational persistence using Prisma ORM and PostgreSQL.",
+          "Lightweight microservice structure built with Fastify on the Bun runtime.",
+          "Baseline request protection with IP rate limiting and Helmet security headers.",
+        ],
+        outOfScope: [
+          "Built with a focused service/learning scope rather than as a fully hardened, enterprise-grade identity platform.",
+          "Advanced security features beyond the initial service scope (such as full audit logging, multi-factor methods, and automated abuse detection) were not part of the first release.",
+        ],
+        productionConsiderations: [
+          "Before deploying for high-stakes production traffic: add thorough automated security tests, monitoring/alerting, replay & brute-force hardening, and strict OTP lifecycle documentation.",
+        ],
+      },
+      verificationNote:
+        "Source repository is linked below for inspecting routes, middleware, and schema design. Automated test coverage metrics and formal threat-model documentation are pending.",
       role: "Backend Engineer",
       category: "Backend & Infrastructure",
     },

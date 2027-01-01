@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/projects/"],
+        allow: ["/", "/experience/", "/projects/"],
         disallow: ["/api/", "/spraywall"],
       },
       {
@@ -21,7 +21,7 @@ export default function robots(): MetadataRoute.Robots {
           "Googlebot",
           "Bingbot",
         ],
-        allow: ["/", "/projects/", "/llms.txt", "/llms-full.txt"],
+        allow: ["/", "/experience/", "/projects/", "/llms.txt", "/llms-full.txt"],
         disallow: ["/api/", "/spraywall"],
       },
     ],

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { experiences } from "@/data/portfolio";
 import { findSkillIcon } from "@/lib/skillIcons";
 import Reveal from "@/components/ui/Reveal";
@@ -108,7 +109,25 @@ export default function Experience() {
                     </h3>
                     <span className="text-white/25">at</span>
                     <p className="font-sans text-purple-300 text-sm sm:text-base font-medium">
-                      {exp.company}
+                      {exp.companyLinks && exp.companyLinks.length > 0 ? (
+                        exp.companyLinks.map((cl, idx) => (
+                          <span key={cl.url}>
+                            <a
+                              href={cl.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="hover:text-pink-300 underline decoration-purple-400/35 underline-offset-4 transition-colors"
+                            >
+                              {cl.label}
+                            </a>
+                            {idx < exp.companyLinks!.length - 1 && (
+                              <span className="text-white/30"> / </span>
+                            )}
+                          </span>
+                        ))
+                      ) : (
+                        exp.company
+                      )}
                     </p>
                   </div>
 
@@ -117,37 +136,61 @@ export default function Experience() {
                     {exp.description}
                   </p>
 
-                  {/* Auto-mapped skill icons (zero changes needed in data/portfolio.ts) */}
-                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                    {exp.tags.map((tag) => {
-                      const matched = findSkillIcon(tag);
-                      return (
-                        <span
-                          key={tag}
-                          className="inline-flex items-center gap-1.5 font-mono text-[11px] text-white/55 hover:text-white/90 transition-colors"
+                  {/* Verified highlights / measurable outcomes */}
+                  {exp.highlights && exp.highlights.length > 0 && (
+                    <ul className="mt-3 space-y-1.5 max-w-2xl">
+                      {exp.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 font-sans text-[13px] text-white/80 leading-relaxed"
                         >
-                          {matched && (
-                            /* eslint-disable-next-line @next/next/no-img-element */
-                            <img
-                              src={matched.icon}
-                              alt=""
-                              aria-hidden="true"
-                              width={13}
-                              height={13}
-                              loading="lazy"
-                              decoding="async"
-                              className="shrink-0 opacity-85"
-                              style={{
-                                filter: matched.invert
-                                  ? "invert(1) brightness(0.95)"
-                                  : "none",
-                              }}
-                            />
-                          )}
-                          {tag}
-                        </span>
-                      );
-                    })}
+                          <span className="w-1 h-1 rounded-full bg-pink-400 mt-2 shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {/* Auto-mapped skill icons + deep-dive page link */}
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                      {exp.tags.map((tag) => {
+                        const matched = findSkillIcon(tag);
+                        return (
+                          <span
+                            key={tag}
+                            className="inline-flex items-center gap-1.5 font-mono text-[11px] text-white/55 hover:text-white/90 transition-colors"
+                          >
+                            {matched && (
+                              /* eslint-disable-next-line @next/next/no-img-element */
+                              <img
+                                src={matched.icon}
+                                alt=""
+                                aria-hidden="true"
+                                width={13}
+                                height={13}
+                                loading="lazy"
+                                decoding="async"
+                                className="shrink-0 opacity-85"
+                                style={{
+                                  filter: matched.invert
+                                    ? "invert(1) brightness(0.95)"
+                                    : "none",
+                                }}
+                              />
+                            )}
+                            {tag}
+                          </span>
+                        );
+                      })}
+                    </div>
+
+                    <Link
+                      href={`/experience/${exp.slug}`}
+                      className="font-mono text-[11px] font-medium text-purple-300 hover:text-pink-300 transition-colors shrink-0"
+                    >
+                      Read story →
+                    </Link>
                   </div>
                 </Reveal>
               );

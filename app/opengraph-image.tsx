@@ -52,7 +52,7 @@ export default function OpenGraphImage() {
                 background: "#a855f7",
               }}
             />
-            {SITE.alternateName}
+            {SITE.stageName}
           </div>
           <div
             style={{
