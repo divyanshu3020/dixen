@@ -127,10 +127,10 @@ export default async function ExperienceDetailPage({
 
       {/* Signature dark glass top bar */}
       <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#050507]/85 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-12 sm:h-14 flex items-center justify-between gap-3">
           <Link
             href="/#experience"
-            className="text-sm text-white/65 hover:text-white transition-colors shrink-0"
+            className="text-xs sm:text-sm text-white/65 hover:text-white transition-colors shrink-0"
           >
             ← Experience
           </Link>
@@ -141,7 +141,7 @@ export default async function ExperienceDetailPage({
             href={SITE.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#050507] hover:bg-purple-200 transition-colors shrink-0"
+            className="px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold bg-white text-[#050507] hover:bg-purple-200 transition-colors shrink-0"
           >
             Resume ↗
           </a>
@@ -149,7 +149,7 @@ export default async function ExperienceDetailPage({
       </header>
 
       {/* 3-column layout: Sticky Outline left · Clean Story center · Sticky Company & Tech right */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 lg:grid lg:grid-cols-[190px_minmax(0,1fr)_220px] lg:gap-10 xl:gap-14 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 lg:py-16 lg:grid lg:grid-cols-[190px_minmax(0,1fr)_220px] lg:gap-10 xl:gap-14 items-start">
         {/* LEFT RAIL — Minimal sticky topic outline */}
         <aside className="hidden lg:block sticky top-24">
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-purple-300/70 mb-4">
@@ -188,8 +188,8 @@ export default async function ExperienceDetailPage({
 
           {/* Clean sans heading so hyphens, digits & parens like (SDE-1) render crisply */}
           <h1
-            className="font-sans font-extrabold text-white tracking-[-0.03em] leading-[1.08] pb-8 mb-8 border-b border-white/[0.09]"
-            style={{ fontSize: "clamp(30px, 4.8vw, 48px)" }}
+            className="font-sans font-extrabold text-white tracking-[-0.03em] leading-[1.1] pb-6 sm:pb-8 mb-6 sm:mb-8 border-b border-white/[0.09] break-words"
+            style={{ fontSize: "clamp(26px, 4.8vw, 48px)" }}
           >
             {exp.role}
           </h1>
@@ -214,7 +214,7 @@ export default async function ExperienceDetailPage({
           </details>
 
           {/* Editorial body — crisp modern sans matching the portfolio */}
-          <div className="font-sans text-[#d8d8de] text-[16px] sm:text-[17px] leading-[1.78] space-y-12">
+          <div className="font-sans text-[#d8d8de] text-[15px] sm:text-[17px] leading-[1.75] space-y-9 sm:space-y-12">
             <section id="overview" className="scroll-mt-24">
               <p>{exp.detail.overview}</p>
             </section>

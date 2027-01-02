@@ -151,10 +151,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
       {/* Signature dark glass top bar */}
       <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#050507]/85 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-12 sm:h-14 flex items-center justify-between gap-3">
           <Link
             href="/#projects"
-            className="text-sm text-white/65 hover:text-white transition-colors shrink-0"
+            className="text-xs sm:text-sm text-white/65 hover:text-white transition-colors shrink-0"
           >
             ← Projects
           </Link>
@@ -165,7 +165,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#050507] hover:bg-purple-200 transition-colors shrink-0"
+            className="px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold bg-white text-[#050507] hover:bg-purple-200 transition-colors shrink-0"
           >
             {project.linkLabel ?? "Open"} ↗
           </a>
@@ -173,7 +173,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
       </header>
 
       {/* 3-column layout: Sticky Outline left · Clean Article center · Sticky Links & Tech right */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 lg:grid lg:grid-cols-[190px_minmax(0,1fr)_220px] lg:gap-10 xl:gap-14 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 lg:py-16 lg:grid lg:grid-cols-[190px_minmax(0,1fr)_220px] lg:gap-10 xl:gap-14 items-start">
         {/* LEFT RAIL — Minimal sticky topic outline */}
         <aside className="hidden lg:block sticky top-24">
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-purple-300/70 mb-4">
@@ -212,13 +212,13 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
           {/* Clean sans heading so hyphens, digits & parens always render sharply */}
           <h1
-            className="font-sans font-extrabold text-white tracking-[-0.03em] leading-[1.08] mb-4 break-words"
-            style={{ fontSize: "clamp(34px, 5vw, 52px)" }}
+            className="font-sans font-extrabold text-white tracking-[-0.03em] leading-[1.08] mb-3 sm:mb-4 break-words"
+            style={{ fontSize: "clamp(28px, 5vw, 52px)" }}
           >
             {project.title}
           </h1>
 
-          <p className="font-sans text-white/60 text-lg sm:text-[20px] leading-[1.45] pb-8 mb-8 border-b border-white/[0.09]">
+          <p className="font-sans text-white/60 text-[15px] sm:text-[20px] leading-[1.5] pb-6 sm:pb-8 mb-6 sm:mb-8 border-b border-white/[0.09]">
             {project.description}
           </p>
 
@@ -275,7 +275,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           )}
 
           {/* Editorial body — crisp modern sans matching the portfolio */}
-          <div className="font-sans text-[#d8d8de] text-[16px] sm:text-[17px] leading-[1.78] space-y-12">
+          <div className="font-sans text-[#d8d8de] text-[15px] sm:text-[17px] leading-[1.75] space-y-9 sm:space-y-12">
             {project.caseStudy.objective && (
               <section id="objective" className="scroll-mt-24">
                 <h2 className="font-sans text-2xl font-bold text-white tracking-tight mb-3">

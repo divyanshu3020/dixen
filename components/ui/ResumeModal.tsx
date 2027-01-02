@@ -111,77 +111,71 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               }}
             />
 
-            {/* Fanned 3-card CV deck */}
-            <div className="relative w-64 h-36 select-none" aria-hidden="true">
-              {/* Back card — Experience */}
+            {/* Fanned 3-card CV deck — centered via mx-auto, no double translate */}
+            <div
+              className="relative w-full max-w-[270px] h-[156px] mx-auto select-none"
+              aria-hidden="true"
+            >
+              {/* Back card — Purple (Cladbe / Property.new) */}
               <div
-                className="absolute left-3 top-1 w-52 h-28 rounded-xl border border-purple-300/30 p-3 text-left shadow-xl"
+                className="absolute inset-x-4 top-0 h-[84px] rounded-2xl border border-purple-300/35 px-4 pt-2.5 text-left shadow-xl"
                 style={{
-                  transform: "rotate(-10deg) translateY(4px)",
-                  background:
-                    "linear-gradient(135deg, rgba(107,33,168,0.92), rgba(59,7,100,0.92))",
+                  transform: "rotate(-6deg)",
+                  background: "linear-gradient(135deg, #6b21a8 0%, #3b0764 100%)",
                 }}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-purple-200/90">
+                  <span className="font-mono text-[9px] font-medium uppercase tracking-wider text-purple-100">
                     Cladbe / Property.new
                   </span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-300" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-200" />
                 </div>
-                <p className="font-sans text-[11px] font-semibold text-white mt-1">
-                  SDE-1 · Full-time
-                </p>
               </div>
 
-              {/* Middle card — Impact */}
+              {/* Middle card — Teal (Impact) */}
               <div
-                className="absolute right-2 top-3 w-52 h-28 rounded-xl border border-teal-300/30 p-3 text-left shadow-xl"
+                className="absolute inset-x-3 top-6 h-[86px] rounded-2xl border border-teal-300/35 px-4 pt-2.5 text-left shadow-xl"
                 style={{
-                  transform: "rotate(-3deg)",
-                  background:
-                    "linear-gradient(135deg, rgba(17,94,89,0.95), rgba(6,78,59,0.92))",
+                  transform: "rotate(-2deg)",
+                  background: "linear-gradient(135deg, #0f766e 0%, #064e3b 100%)",
                 }}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-teal-200/90">
-                    Impact
+                  <span className="font-mono text-[9px] font-medium uppercase tracking-wider text-teal-100">
+                    90% Payload Cut · 40+ Modals
                   </span>
                   <span className="font-mono text-[9px] text-teal-200">↗</span>
                 </div>
-                <p className="font-sans text-[11px] font-semibold text-white mt-1">
-                  90% Payload Cut · 40+ Modals
-                </p>
               </div>
 
-              {/* Front card — Stylized CV sheet */}
+              {/* Front card — Crisp stylized CV sheet */}
               <div
-                className="absolute left-1/2 -translate-x-1/2 bottom-0 w-56 h-[106px] rounded-xl border border-white/25 p-3.5 text-left shadow-2xl"
+                className="absolute inset-x-1 top-12 h-[100px] rounded-2xl border border-white/60 p-3.5 text-left shadow-2xl"
                 style={{
-                  transform: "translateX(-48%) rotate(4deg)",
+                  transform: "rotate(2deg)",
                   background:
-                    "linear-gradient(145deg, #f8fafc 0%, #ede9fe 65%, #e2e8f0 100%)",
+                    "linear-gradient(145deg, #ffffff 0%, #f3e8ff 65%, #e2e8f0 100%)",
                 }}
               >
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <div>
-                    <p className="font-sans text-[12px] font-bold text-[#09090d] leading-none">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-sans text-[13px] font-bold text-[#09090d] leading-tight truncate">
                       Divyanshu Singh
                     </p>
-                    <p className="font-mono text-[8.5px] uppercase tracking-wider text-[#52525b] mt-1">
-                      Software Development Engineer
+                    <p className="font-mono text-[8.5px] uppercase tracking-wider text-[#52525b] mt-0.5 truncate">
+                      SDE-1 · Full Stack &amp; Systems
                     </p>
                   </div>
-                  <span className="px-1.5 py-0.5 rounded bg-[#09090d] text-white font-mono text-[8px] font-semibold uppercase tracking-wider">
+                  <span className="shrink-0 px-1.5 py-0.5 rounded-md bg-[#09090d] text-white font-mono text-[8px] font-semibold uppercase tracking-wider">
                     PDF
                   </span>
                 </div>
-                {/* Crisp mini resume skeleton lines */}
-                <div className="space-y-1.5 mt-2.5">
-                  <div className="h-1.5 w-full rounded-full bg-[#09090d]/18" />
-                  <div className="h-1.5 w-4/5 rounded-full bg-[#09090d]/14" />
+                <div className="space-y-1.5 mt-3">
+                  <div className="h-1.5 w-full rounded-full bg-[#09090d]/15" />
+                  <div className="h-1.5 w-4/5 rounded-full bg-[#09090d]/12" />
                   <div className="flex gap-1.5 pt-0.5">
-                    <div className="h-1.5 w-10 rounded-full bg-purple-600/45" />
-                    <div className="h-1.5 w-12 rounded-full bg-teal-600/40" />
+                    <div className="h-1.5 w-10 rounded-full bg-purple-600/55" />
+                    <div className="h-1.5 w-12 rounded-full bg-teal-600/50" />
                     <div className="h-1.5 w-8 rounded-full bg-[#09090d]/14" />
                   </div>
                 </div>
