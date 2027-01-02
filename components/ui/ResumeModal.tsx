@@ -98,39 +98,106 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           </div>
         </div>
 
-        {/* Mobile: instant native open/download (skips slow Google Docs proxy) */}
+        {/* Mobile: fanned stacked resume card deck + instant native open/download */}
         {isMobile ? (
-          <div className="p-6 flex flex-col items-center text-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-purple-300">
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+          <div className="relative p-6 pt-8 flex flex-col items-center text-center gap-5 overflow-hidden">
+            {/* Ambient glow behind the card fan */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 w-56 h-32 rounded-full blur-3xl opacity-35"
+              style={{
+                background:
+                  "linear-gradient(120deg, #a855f7 0%, #14b8a6 55%, #ec4899 100%)",
+              }}
+            />
+
+            {/* Fanned 3-card CV deck */}
+            <div className="relative w-64 h-36 select-none" aria-hidden="true">
+              {/* Back card — Experience */}
+              <div
+                className="absolute left-3 top-1 w-52 h-28 rounded-xl border border-purple-300/30 p-3 text-left shadow-xl"
+                style={{
+                  transform: "rotate(-10deg) translateY(4px)",
+                  background:
+                    "linear-gradient(135deg, rgba(107,33,168,0.92), rgba(59,7,100,0.92))",
+                }}
               >
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
-              </svg>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-purple-200/90">
+                    Cladbe / Property.new
+                  </span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-purple-300" />
+                </div>
+                <p className="font-sans text-[11px] font-semibold text-white mt-1">
+                  SDE-1 · Full-time
+                </p>
+              </div>
+
+              {/* Middle card — Impact */}
+              <div
+                className="absolute right-2 top-3 w-52 h-28 rounded-xl border border-teal-300/30 p-3 text-left shadow-xl"
+                style={{
+                  transform: "rotate(-3deg)",
+                  background:
+                    "linear-gradient(135deg, rgba(17,94,89,0.95), rgba(6,78,59,0.92))",
+                }}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-teal-200/90">
+                    Impact
+                  </span>
+                  <span className="font-mono text-[9px] text-teal-200">↗</span>
+                </div>
+                <p className="font-sans text-[11px] font-semibold text-white mt-1">
+                  90% Payload Cut · 40+ Modals
+                </p>
+              </div>
+
+              {/* Front card — Stylized CV sheet */}
+              <div
+                className="absolute left-1/2 -translate-x-1/2 bottom-0 w-56 h-[106px] rounded-xl border border-white/25 p-3.5 text-left shadow-2xl"
+                style={{
+                  transform: "translateX(-48%) rotate(4deg)",
+                  background:
+                    "linear-gradient(145deg, #f8fafc 0%, #ede9fe 65%, #e2e8f0 100%)",
+                }}
+              >
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <div>
+                    <p className="font-sans text-[12px] font-bold text-[#09090d] leading-none">
+                      Divyanshu Singh
+                    </p>
+                    <p className="font-mono text-[8.5px] uppercase tracking-wider text-[#52525b] mt-1">
+                      Software Development Engineer
+                    </p>
+                  </div>
+                  <span className="px-1.5 py-0.5 rounded bg-[#09090d] text-white font-mono text-[8px] font-semibold uppercase tracking-wider">
+                    PDF
+                  </span>
+                </div>
+                {/* Crisp mini resume skeleton lines */}
+                <div className="space-y-1.5 mt-2.5">
+                  <div className="h-1.5 w-full rounded-full bg-[#09090d]/18" />
+                  <div className="h-1.5 w-4/5 rounded-full bg-[#09090d]/14" />
+                  <div className="flex gap-1.5 pt-0.5">
+                    <div className="h-1.5 w-10 rounded-full bg-purple-600/45" />
+                    <div className="h-1.5 w-12 rounded-full bg-teal-600/40" />
+                    <div className="h-1.5 w-8 rounded-full bg-[#09090d]/14" />
+                  </div>
+                </div>
+              </div>
             </div>
-            <div>
+
+            <div className="space-y-1">
               <p className="font-sans text-white font-semibold text-base">
                 Divyanshu Singh — CV
               </p>
-              <p className="font-mono text-[11px] text-white/45 mt-1">
+              <p className="font-mono text-[11px] text-white/45">
                 PDF · 54 KB · opens instantly
               </p>
             </div>
-            <p className="font-sans text-[11px] text-white/50 leading-relaxed max-w-xs">
-              My resume is tailored to the role I&apos;m applying for. This
-              portfolio holds the complete record of my work and experience.
-            </p>
-            <div className="w-full flex flex-col gap-2.5 mt-1">
+
+            <div className="w-full flex flex-col gap-2.5">
               <a
                 href={RESUME_PATH}
                 target="_blank"
