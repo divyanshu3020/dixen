@@ -1,37 +1,18 @@
-# Divyanshu Singh — Portfolio
+# Divyanshu Singh — Divv the Dev
 
-> *Not a portfolio. A story.*
+> Full Stack Developer — building scalable web apps, backend microservices, AI/RAG tools, and clean interfaces.
 
-A dark, cinematic web experience that doesn't just show you what I do — it walks you through who I am, one scroll at a time. Built for people who believe that UI is a medium, not a utility.
-
-**[→ Live Site](https://dixen.vercel.app)**
+**[→ Live Site](https://dixen.vercel.app)** · **[→ Resume (PDF)](https://dixen.vercel.app/sept_2026_cv.pdf)**
 
 ---
 
-## What Makes This Different
+## Highlights
 
-Most portfolios are glorified resumes. This one has a perspective.
-
-### 🎬 Scroll Storytelling
-The Hero section is an interactive narrative. Each scroll gesture advances exactly one "chapter" — no scrubbing, no skipping. A custom **Step-Lock architecture** intercepts wheel and touch events, fires a GSAP timeline, and blocks all new input until the animation settles. You read the story at the pace it was written.
-
-### 🤝 The "Creation of Adam" Moment
-A cinematic scroll section where two hands — *Designer* on the left, *Developer* on the right — start off-screen and converge toward center as you scroll. At the moment they meet, a green divine glow sparks between the fingertips and a bridge statement rises in accent green. GSAP scrub + parallax. No frills. Just intention.
-
-### 🎨 Interactive Spray Wall
-The footer isn't a footer — it's a canvas. Visitors can spray-paint their presence on the wall, pick colors from a live palette, and save snapshots of their art to a persistent gallery backed by **Supabase**. Each snapshot is unique. The wall remembers.
-
-### 🧠 Navbar That Earns Its Place
-On load, the navbar is half-invisible — two empty slots waiting. As you scroll past the hero, your name and photo migrate from the center of the page into those slots with a blur + scale animation. The navbar doesn't just exist. It arrives.
-
----
-
-## Soft Skills Baked Into the Design
-
-- **Storytelling** — The site has a narrative arc. It opens with an identity, deconstructs it, and resolves it.
-- **Designer Eyes** — Every pixel of misalignment is felt. Every hover state is deliberate. The 4px obsession is real.
-- **Empathy for Experience** — Animations aren't decorative. They're paced so you *feel* the transition, not just see it.
-- **Bridging Disciplines** — The whole thesis of the site: *"I bridge the gap between fluid architecture and refined aesthetics."*
+- **Dedicated Project Case Studies (`/projects/[slug]`)** — 8 statically generated pages covering objective, intro, tech stack & rationale (2-column grid with icons), step-by-step outlines, scope, and verification notes.
+- **Dedicated Experience Stories (`/experience/[slug]`)** — 6 statically generated pages written as engineering stories (*Overview → Working specs → Issue → Thought process → Diagram slot → How I solved it → Results*) with clickable company websites.
+- **3-Column Editorial Layout** — Minimal sticky **Outline** rail on the left, clean `Geist`-set readable article in the center (`max-w-[680px]`), and always-visible sticky links/company & tech icons on the right.
+- **AI & Search Ready** — Dynamic `opengraph-image`, `robots.txt` (explicitly welcoming search & AI crawlers), `sitemap.xml`, JSON-LD (`Person`, `WebSite`, `ProfilePage`, `BreadcrumbList`, `CreativeWork`), `llms.txt`, and `llms-full.txt`.
+- **Interactive Footer & Spray Wall** — Persistent guestbook, vibe check, likes, and a community spray-paint canvas backed by **Upstash Redis** (`/spraywall` is `noindex` so it doesn't clutter search).
 
 ---
 
@@ -39,34 +20,69 @@ On load, the navbar is half-invisible — two empty slots waiting. As you scroll
 
 | Layer | Technology |
 |---|---|
-| Framework | **Next.js 16** (App Router) |
+| Framework | **Next.js 16** (App Router, Turbopack, SSG) |
 | Language | **TypeScript** |
 | Styling | **Tailwind CSS v4** |
-| Animation | **GSAP 3** + ScrollTrigger |
-| Motion | **Motion (Framer)** |
-| Backend | **Supabase** (Spray Wall persistence) |
-| Fonts | Ruslan Display · Comforter |
-| Runtime | **Bun** |
+| Persistence | **Upstash Redis** (Spray Wall, Guestbook, Likes, Vibes) |
+| Fonts | Geist · Geist Mono · Comforter Brush · Docallisme on Street |
 | Deploy | **Vercel** |
 
 ---
 
 ## Aesthetic
 
-`#000000` background. `#ffffff` type. `#7fff9a` accent.  
-Cinematic. Intentional. Alive.
+`#050507` obsidian canvas · `#f4f4f6` typography · purple (`#a855f7`) & pink (`#ec4899`) ambient accents, with per-project and per-role accent glows.
 
 ---
 
 ## Project Structure
 
+```text
+app/
+├── page.tsx                  # Homepage (Hero · Hand · Skills · Experience · Projects · Footer)
+├── layout.tsx                # Metadata, fonts, Google verification & JSON-LD @graph
+├── opengraph-image.tsx       # Dynamic 1200×630 OG preview image
+├── robots.ts                 # Search & AI crawler rules
+├── sitemap.ts                # Dynamic sitemap for /, /experience/* & /projects/*
+├── experience/[slug]/        # SSG editorial experience stories
+├── projects/[slug]/          # SSG project case studies
+├── spraywall/                # Community spray wall gallery (noindex)
+└── api/                      # Redis-backed guestbook, likes, spray & vibes routes
+
+components/
+├── sections/                 # Hero · Hand · Skills · Exp · Proj · Footer · Navbar
+└── ui/                       # Reveal · ResumeModal · Iconset · videoWithFallback
+
+data/
+├── types.ts                  # Shared TypeScript interfaces
+├── skills.ts                 # Homepage Toolkit rows & icons
+├── portfolio.ts              # Barrel re-export for experience, projects & skills
+├── CONTENT_GUIDE.md          # Local field reference & editing guide
+├── experience/               # One file per role + index.ts
+└── projects/                 # One file per project + index.ts
+
+lib/
+├── site.ts                   # Single source of truth for identity, URL & SEO constants
+├── redis.ts                  # Upstash Redis client
+├── skillIcons.ts             # Automatic tag-to-icon matcher
+└── media.ts                  # Video media paths
+
+public/
+├── llms.txt & llms-full.txt  # Structured context for AI answer engines
+├── images/ & videos/         # Portfolio assets
+├── fonts/                    # Local display font
+└── sept_2026_cv.pdf          # Resume PDF (tailored subset; site is the complete record)
 ```
-app/            → Next.js App Router pages
-components/     → Hero · Hand · Skills · Exp · Proj · Footer · Navbar
-common/         → Shared iconset, utilities
-lib/            → Supabase client
-public/         → Images, GIFs, videos
-types/          → Shared TypeScript types
+
+---
+
+## Local Development
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run lint     # ESLint check
+npm run build    # Production build
 ```
 
 ---
@@ -79,4 +95,4 @@ Feel free to get inspired — just build your own story.
 
 ---
 
-*Designed & developed by Divyanshu Singh.*
+*Designed & developed by Divyanshu Singh (Divv the Dev).*
