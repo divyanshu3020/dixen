@@ -172,8 +172,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         </div>
       </header>
 
-      {/* 3-column layout: Sticky Outline left · Clean Article center · Sticky Links & Tech right */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 lg:py-16 lg:grid lg:grid-cols-[190px_minmax(0,1fr)_220px] lg:gap-10 xl:gap-14 items-start">
+      {/* 3-column layout: Sticky Outline left · Clean Article center · Sticky Links & Tech right (moves to top on mobile) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-[190px_minmax(0,1fr)_220px] gap-8 lg:gap-10 xl:gap-14 items-start">
         {/* LEFT RAIL — Minimal sticky topic outline */}
         <aside className="hidden lg:block sticky top-24">
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-purple-300/70 mb-4">
@@ -199,7 +199,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         </aside>
 
         {/* CENTER — Readable article only (zero redundancy) */}
-        <article className="min-w-0 max-w-[680px] mx-auto w-full">
+        <article className="order-2 lg:order-none min-w-0 max-w-[680px] mx-auto w-full">
           <p className="font-comforter text-2xl leading-none text-pink-300/85 mb-1">
             case study {project.number}
           </p>
@@ -514,8 +514,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </nav>
         </article>
 
-        {/* RIGHT RAIL — Sticky Links & Technologies (always visible, zero boxes) */}
-        <aside className="mt-12 pt-8 border-t border-white/10 lg:mt-0 lg:pt-0 lg:border-t-0 lg:sticky lg:top-24 space-y-8">
+        {/* RIGHT RAIL — Sticky Links & Technologies (top on mobile, right rail on desktop) */}
+        <aside className="order-1 lg:order-none pb-6 border-b border-white/10 lg:pb-0 lg:border-b-0 lg:sticky lg:top-24 space-y-6 lg:space-y-8">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-purple-300/70 mb-3">
               Links &amp; repos
@@ -550,7 +550,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mb-3.5">
               Technologies
             </p>
-            <ul className="space-y-2.5">
+            <ul className="flex flex-wrap gap-x-4 gap-y-2 lg:block lg:space-y-2.5">
               {project.tags.map((tag) => {
                 const matched = findSkillIcon(tag);
                 return (
