@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import Navbar from "./Navbar";
 
 const HERO_LINKS = [
@@ -82,21 +81,21 @@ export default function Hero() {
     >
       <Navbar />
 
-      <div className="relative z-10 max-w-4xl mx-auto px-6 sm:px-8 min-h-[100svh] pt-24 pb-10 flex flex-col items-center justify-center text-center">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-8 min-h-[100svh] pt-20 sm:pt-24 pb-8 sm:pb-10 flex flex-col items-center justify-center text-center">
         {/* Clean portrait */}
-        <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden ring-1 ring-white/20 mb-5">
+        <div className="relative w-16 h-16 sm:w-24 sm:h-24 rounded-full overflow-hidden ring-1 ring-white/20 mb-4 sm:mb-5">
           <Image
             src="/images/meava.png"
             alt="Divyanshu Singh"
             fill
             priority
-            sizes="(max-width: 640px) 80px, 96px"
+            sizes="(max-width: 640px) 64px, 96px"
             className="object-cover"
           />
         </div>
 
         {/* Quiet current-role + canonical brand kicker */}
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/50 mb-3 inline-flex flex-wrap items-center justify-center gap-2">
+        <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.2em] text-white/50 mb-2.5 sm:mb-3 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
           <span
             className="w-1.5 h-1.5 rounded-full bg-purple-400"
             style={{ animation: "neonPulse 2.4s ease-in-out infinite" }}
@@ -113,7 +112,7 @@ export default function Hero() {
         <h1
           className="font-docallisme uppercase select-none leading-[0.88] break-words max-w-full"
           style={{
-            fontSize: "clamp(38px, 11vw, 112px)",
+            fontSize: "clamp(34px, 11vw, 112px)",
             background:
               "linear-gradient(125deg, #ffffff 0%, #e4e4e7 45%, #c084fc 80%, #ffffff 100%)",
             backgroundSize: "240% auto",
@@ -128,19 +127,19 @@ export default function Hero() {
         </h1>
 
         {/* Clear scannable role + concise bio */}
-        <p className="font-sans text-white/90 text-base sm:text-lg font-medium mt-4">
+        <p className="font-sans text-white/90 text-[15px] sm:text-lg font-medium mt-3 sm:mt-4">
           Software Development Engineer (SDE)
         </p>
-        <p className="font-sans text-white/55 text-sm leading-relaxed max-w-md mt-2">
+        <p className="font-sans text-white/55 text-[13px] sm:text-sm leading-relaxed max-w-xs sm:max-w-md mt-2">
           Building scalable web apps, backend microservices, and AI/RAG tools with
           TypeScript, Next.js, Fastify, and Figma.
         </p>
 
         {/* Primary CTAs */}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <a
             href="#projects"
-            className="px-6 py-2.5 rounded-full text-sm font-sans font-semibold bg-white text-black hover:bg-purple-200 transition-colors"
+            className="px-5 sm:px-6 py-2.5 rounded-full text-[13px] sm:text-sm font-sans font-semibold bg-white text-black hover:bg-purple-200 transition-colors"
           >
             View Projects
           </a>
@@ -148,26 +147,20 @@ export default function Hero() {
             href="/sept_2026_cv.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-full text-sm font-sans font-medium border border-white/20 text-white/85 hover:text-white hover:border-purple-400/70 transition-colors"
+            className="px-4 sm:px-5 py-2.5 rounded-full text-[13px] sm:text-sm font-sans font-medium border border-white/20 text-white/85 hover:text-white hover:border-purple-400/70 transition-colors"
           >
             Resume ↗
           </a>
           <a
             href="#contact"
-            className="text-sm font-sans font-medium text-white/75 hover:text-white border-b border-white/25 hover:border-purple-400 pb-0.5 transition-colors"
+            className="text-[13px] sm:text-sm font-sans font-medium text-white/75 hover:text-white border-b border-white/25 hover:border-purple-400 pb-0.5 transition-colors"
           >
             Get in touch ↗
           </a>
-          <Link
-            href="/spraywall"
-            className="sm:hidden text-sm font-sans font-medium text-white/60 border-b border-white/20 pb-0.5"
-          >
-            /sprayGallery
-          </Link>
         </div>
 
         {/* Platform / Social Icon Row */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+        <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
           {HERO_LINKS.map((item) => (
             <a
               key={item.name}
@@ -178,7 +171,7 @@ export default function Hero() {
               }
               aria-label={item.name}
               title={item.name}
-              className="w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-white/15 bg-white/[0.03] flex items-center justify-center text-white/65 hover:text-white hover:border-purple-400/60 hover:-translate-y-0.5 transition-all"
+              className="w-9 h-9 rounded-full border border-white/15 bg-white/[0.03] flex items-center justify-center text-white/65 hover:text-white hover:border-purple-400/60 hover:-translate-y-0.5 transition-all"
             >
               {item.icon}
             </a>
@@ -188,7 +181,7 @@ export default function Hero() {
         {/* Quiet scroll cue */}
         <a
           href="#experience"
-          className="mt-10 inline-flex flex-col items-center gap-1 text-white/35 hover:text-white/70 transition-colors"
+          className="mt-7 sm:mt-10 inline-flex flex-col items-center gap-1 text-white/35 hover:text-white/70 transition-colors"
         >
           <span className="font-comforter text-lg leading-none">scroll</span>
           <span className="w-px h-5 bg-gradient-to-b from-white/35 to-transparent" />

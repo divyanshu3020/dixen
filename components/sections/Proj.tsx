@@ -136,7 +136,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
 
       {/* Card content */}
       <div
-        className={`relative z-10 pointer-events-none flex flex-col justify-between h-full p-5 sm:p-6 gap-4 transition-opacity duration-300 ${
+        className={`relative z-10 pointer-events-none flex flex-col justify-between h-full p-4 sm:p-6 gap-3.5 sm:gap-4 transition-opacity duration-300 ${
           showMediaOnly
             ? "opacity-0"
             : canReveal
@@ -233,10 +233,10 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative w-full bg-[#050507] py-16 sm:py-24 px-5 sm:px-8 overflow-hidden"
+      className="relative w-full bg-[#050507] py-12 sm:py-24 px-4 sm:px-8 overflow-x-clip"
     >
       <div className="max-w-6xl mx-auto">
-        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-10">
+        <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-8 sm:mb-10">
           <div>
             <p className="font-comforter text-pink-300/90 text-2xl leading-none mb-1">
               selected work
@@ -250,7 +250,7 @@ export default function Projects() {
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 auto-rows-fr">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3.5 sm:gap-4 auto-rows-auto md:auto-rows-fr">
           {projects.map((project, i) => (
             <Reveal
               key={project.title}

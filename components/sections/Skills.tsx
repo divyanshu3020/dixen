@@ -5,7 +5,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative w-full bg-[#050507] py-10 sm:py-14 px-5 sm:px-8 border-y border-white/10"
+      className="relative w-full bg-[#050507] py-10 sm:py-14 px-4 sm:px-8 border-y border-white/10"
       style={{
         background:
           "radial-gradient(ellipse 55% 50% at 85% 50%, rgba(168,85,247,0.1), transparent 70%), #050507",
@@ -31,13 +31,13 @@ export default function Skills() {
           {skillGroups.map((group) => (
             <div
               key={group.label}
-              className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 py-2.5 border-b border-white/10 items-center"
+              className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-4 py-3 sm:py-2.5 border-b border-white/10 items-start sm:items-center"
             >
               <p className="sm:col-span-3 font-mono text-[10px] uppercase tracking-[0.18em] text-purple-300/85">
                 {group.label}
               </p>
 
-              <div className="sm:col-span-9 flex flex-wrap items-center gap-x-5 gap-y-1.5">
+              <div className="sm:col-span-9 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2">
                 {group.items.map((skill) => (
                   <div
                     key={skill.name}

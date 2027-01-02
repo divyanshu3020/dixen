@@ -222,6 +222,7 @@ export default function Footer() {
   const [hasTagged, setHasTagged] = useState(false);
   const [isDrawing, setIsDrawing] = useState(false);
   const [savedToast, setSavedToast] = useState(false);
+  const [sprayUnlocked, setSprayUnlocked] = useState(false);
 
   useEffect(() => {
     activeColorRef.current = activeColor;
@@ -568,9 +569,9 @@ export default function Footer() {
       {/* Giant fluid-wave DIVV layered softly behind the footer (takes zero layout space) */}
       <LiquidWordmark />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-8 pt-12 pb-7">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 pt-10 sm:pt-12 pb-7">
         {/* TOP ROW: Clear visual hierarchy — Focal heading → Direct contact → Socials + Stats */}
-        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-8 border-b border-white/10">
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 pb-7 sm:pb-8 border-b border-white/10">
           <div className="flex flex-col gap-4">
             {/* #1 Clear focal point */}
             <div>
@@ -593,7 +594,7 @@ export default function Footer() {
                 className="group inline-flex items-center gap-2 text-white/90 hover:text-pink-300 transition-colors cursor-pointer"
                 title="Click to copy email"
               >
-                <span className="font-medium">divyanshus068@gmail.com</span>
+                <span className="font-medium break-all sm:break-normal">divyanshus068@gmail.com</span>
                 <span className="font-mono text-[10px] text-white/40 group-hover:text-purple-300 transition-colors inline-flex items-center">
                   {copied === "email" ? (
                     "✓ copied"
@@ -644,7 +645,7 @@ export default function Footer() {
               ))}
             </div>
 
-            <div className="grid grid-cols-2 sm:flex sm:items-center gap-x-8 gap-y-3 sm:gap-6">
+            <div className="grid grid-cols-4 sm:flex sm:items-center gap-3 sm:gap-6">
               {STATS.map((s) => (
                 <div key={s.label} className="text-left md:text-right">
                   <p className="font-sans text-white font-semibold text-base leading-none">
@@ -704,7 +705,7 @@ export default function Footer() {
                   : "rgba(255,255,255,0.16)",
               }}
             >
-              {!hasTagged && (
+              {sprayUnlocked && !hasTagged && (
                 <p className="absolute inset-0 flex items-center justify-center pointer-events-none select-none font-comforter italic text-white/30 text-base">
                   drag to spray...
                 </p>
@@ -712,8 +713,28 @@ export default function Footer() {
               <canvas
                 ref={canvasRef}
                 className="absolute inset-0 w-full h-full cursor-crosshair"
-                style={{ touchAction: "none" }}
+                style={{
+                  touchAction: sprayUnlocked ? "none" : "pan-y",
+                  pointerEvents: sprayUnlocked ? "auto" : "none",
+                }}
               />
+              {/* Interactive lid: prevents accidental canvas capture during scroll */}
+              {!sprayUnlocked && (
+                <button
+                  type="button"
+                  onClick={() => setSprayUnlocked(true)}
+                  aria-label="Unlock spray wall canvas"
+                  className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-1 bg-[#08080c]/75 backdrop-blur-[3px] hover:bg-[#08080c]/60 transition-colors cursor-pointer"
+                  style={{ touchAction: "pan-y" }}
+                >
+                  <span className="font-comforter text-purple-300 text-xl leading-none">
+                    tap to spray
+                  </span>
+                  <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-white/45">
+                    unlock canvas
+                  </span>
+                </button>
+              )}
             </div>
 
             <div className="flex items-center justify-between gap-3 text-xs font-sans">
@@ -732,6 +753,15 @@ export default function Footer() {
                     className="text-white/40 hover:text-white/80 transition-colors cursor-pointer"
                   >
                     Clear
+                  </button>
+                )}
+                {sprayUnlocked && (
+                  <button
+                    type="button"
+                    onClick={() => setSprayUnlocked(false)}
+                    className="text-white/40 hover:text-white/80 transition-colors cursor-pointer"
+                  >
+                    Lock
                   </button>
                 )}
                 {savedToast && (
