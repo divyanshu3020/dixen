@@ -148,8 +148,8 @@ export default async function ExperienceDetailPage({
         </div>
       </header>
 
-      {/* 3-column layout: Sticky Outline left · Clean Story center · Sticky Company & Tech right (moves to top on mobile) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-[190px_minmax(0,1fr)_220px] gap-8 lg:gap-10 xl:gap-14 items-start">
+      {/* 3-column layout on desktop: Left Outline · Center Story · Right Company & Tech */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-[190px_minmax(0,1fr)_220px] gap-8 lg:gap-10 xl:gap-14 items-start">
         {/* LEFT RAIL — Minimal sticky topic outline */}
         <aside className="hidden lg:block sticky top-24">
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-purple-300/70 mb-4">
@@ -175,28 +175,74 @@ export default async function ExperienceDetailPage({
         </aside>
 
         {/* CENTER — Readable story only (zero redundancy) */}
-        <article className="order-2 lg:order-none min-w-0 max-w-[680px] mx-auto w-full">
-          <p className="font-comforter text-2xl leading-none text-pink-300/85 mb-1">
+        <article className="min-w-0 max-w-[680px] mx-auto w-full">
+          <p className="font-comforter text-xl sm:text-2xl leading-none text-pink-300/85 mb-1">
             work story
           </p>
           <p
-            className="font-mono text-[11px] uppercase tracking-[0.14em] mb-3"
+            className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.14em] mb-2.5 sm:mb-3"
             style={{ color: exp.color }}
           >
             {exp.period} · {exp.type ?? "Role"} · {exp.location}
           </p>
 
-          {/* Clean sans heading so hyphens, digits & parens like (SDE-1) render crisply */}
-          <h1
-            className="font-sans font-extrabold text-white tracking-[-0.03em] leading-[1.1] pb-6 sm:pb-8 mb-6 sm:mb-8 border-b border-white/[0.09] break-words"
-            style={{ fontSize: "clamp(26px, 4.8vw, 48px)" }}
-          >
+          <h1 className="font-sans font-bold sm:font-extrabold text-[24px] sm:text-[40px] lg:text-[46px] text-white tracking-[-0.025em] sm:tracking-[-0.03em] leading-[1.15] sm:leading-[1.08] pb-5 sm:pb-8 mb-5 sm:mb-8 border-b border-white/[0.09] break-words">
             {exp.role}
           </h1>
 
+          {/* Mobile-only compact Company links & Technologies below title */}
+          <div className="lg:hidden space-y-4 pb-5 mb-5 border-b border-white/[0.09]">
+            {exp.companyLinks && exp.companyLinks.length > 0 && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]">
+                {exp.companyLinks.map((cl) => (
+                  <a
+                    key={cl.url}
+                    href={cl.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white underline underline-offset-4"
+                  >
+                    {cl.label} ↗
+                  </a>
+                ))}
+              </div>
+            )}
+            <div className="flex flex-wrap gap-x-3.5 gap-y-2">
+              {exp.tags.map((tag) => {
+                const matched = findSkillIcon(tag);
+                return (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center gap-1.5 font-mono text-[11px] text-white/70"
+                  >
+                    {matched && (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={matched.icon}
+                        alt=""
+                        aria-hidden="true"
+                        width={12}
+                        height={12}
+                        loading="lazy"
+                        decoding="async"
+                        className="shrink-0 opacity-90"
+                        style={{
+                          filter: matched.invert
+                            ? "invert(1) brightness(0.95)"
+                            : "none",
+                        }}
+                      />
+                    )}
+                    {tag}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Mobile collapsible outline */}
-          <details className="lg:hidden mb-8 pb-5 border-b border-white/[0.09]">
-            <summary className="text-xs uppercase tracking-[0.16em] text-white/50 cursor-pointer select-none">
+          <details className="lg:hidden mb-7 pb-4 border-b border-white/[0.09]">
+            <summary className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/55 cursor-pointer select-none">
               Outline ({toc.length} sections)
             </summary>
             <ul className="mt-3 space-y-2 pl-2">
@@ -204,7 +250,7 @@ export default async function ExperienceDetailPage({
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="text-sm text-white/65 hover:text-white"
+                    className="text-[13.5px] text-white/70 hover:text-white"
                   >
                     {item.label}
                   </a>
@@ -213,8 +259,8 @@ export default async function ExperienceDetailPage({
             </ul>
           </details>
 
-          {/* Editorial body — crisp modern sans matching the portfolio */}
-          <div className="font-sans text-[#d8d8de] text-[15px] sm:text-[17px] leading-[1.75] space-y-9 sm:space-y-12">
+          {/* Editorial body — lighter & tighter on mobile, generous on desktop */}
+          <div className="font-sans text-[#d8d8de] text-[14.5px] sm:text-[17px] leading-[1.72] sm:leading-[1.78] space-y-8 sm:space-y-12">
             <section id="overview" className="scroll-mt-24">
               <p>{exp.detail.overview}</p>
             </section>
@@ -392,44 +438,48 @@ export default async function ExperienceDetailPage({
                 <h2 className="font-sans text-2xl font-bold text-white tracking-tight mb-3">
                   Measurement note
                 </h2>
-                <blockquote className="border-l-2 border-white/25 pl-5 italic text-white/60 text-[17px]">
+                <blockquote className="border-l-2 border-white/25 pl-4 sm:pl-5 italic text-white/60 text-[13.5px] sm:text-[16px]">
                   {exp.detail.methodologyNote}
                 </blockquote>
               </section>
             )}
           </div>
 
-          {/* Flat Prev / Next */}
+          {/* Flat Prev / Next — side-by-side on mobile & desktop */}
           <nav
             aria-label="Experience navigation"
-            className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 font-sans"
+            className="mt-12 sm:mt-14 pt-6 sm:pt-8 border-t border-white/10 grid grid-cols-2 gap-4 items-start font-sans"
           >
-            <Link href={`/experience/${prevExp.slug}`} className="group">
-              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-white/35 block mb-1">
+            <Link href={`/experience/${prevExp.slug}`} className="group min-w-0">
+              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] text-white/35 block mb-1">
                 ← Previous
               </span>
-              <span className="text-base font-medium text-white/80 group-hover:text-white transition-colors block">
+              <span className="text-sm sm:text-base font-medium text-white/80 group-hover:text-white transition-colors block leading-snug">
                 {prevExp.role}
               </span>
-              <span className="text-xs text-white/40">{prevExp.company}</span>
+              <span className="text-[11px] sm:text-xs text-white/40 block mt-0.5">
+                {prevExp.company}
+              </span>
             </Link>
             <Link
               href={`/experience/${nextExp.slug}`}
-              className="group sm:text-right"
+              className="group text-right min-w-0"
             >
-              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-white/35 block mb-1">
+              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] text-white/35 block mb-1">
                 Next →
               </span>
-              <span className="text-base font-medium text-white/80 group-hover:text-white transition-colors block">
+              <span className="text-sm sm:text-base font-medium text-white/80 group-hover:text-white transition-colors block leading-snug">
                 {nextExp.role}
               </span>
-              <span className="text-xs text-white/40">{nextExp.company}</span>
+              <span className="text-[11px] sm:text-xs text-white/40 block mt-0.5">
+                {nextExp.company}
+              </span>
             </Link>
           </nav>
         </article>
 
-        {/* RIGHT RAIL — Sticky Company Links & Technologies (top on mobile, right rail on desktop) */}
-        <aside className="order-1 lg:order-none pb-6 border-b border-white/10 lg:pb-0 lg:border-b-0 lg:sticky lg:top-24 space-y-6 lg:space-y-8">
+        {/* RIGHT RAIL — Desktop only (mobile renders compact inline version under title) */}
+        <aside className="hidden lg:block sticky top-24 space-y-8">
           {exp.companyLinks && exp.companyLinks.length > 0 && (
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-purple-300/70 mb-3">
