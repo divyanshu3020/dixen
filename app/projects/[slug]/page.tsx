@@ -67,16 +67,36 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     projects[(currentIndex - 1 + projects.length) % projects.length];
   const isVideo = Boolean(project.media?.endsWith(".mp4"));
 
+  const hasNewFlow = Boolean(
+    project.caseStudy.objective ||
+      project.caseStudy.stackChoices?.length ||
+      project.caseStudy.steps?.length
+  );
+
   const toc = [
-    { id: "overview", label: "Overview" },
-    ...(project.caseStudy.flow?.length
-      ? [{ id: "flow", label: "System Flow" }]
+    ...(project.caseStudy.objective
+      ? [{ id: "objective", label: "Objective" }]
       : []),
-    { id: "focus", label: "Engineering Focus" },
-    { id: "architecture", label: "Architecture" },
-    ...(project.caseStudy.scope ? [{ id: "scope", label: "Project Scope" }] : []),
+    { id: "overview", label: hasNewFlow ? "Intro" : "Overview" },
+    ...(project.caseStudy.stackChoices?.length
+      ? [{ id: "stack-why", label: "Tech stack & why" }]
+      : []),
+    ...(project.caseStudy.steps?.length
+      ? [{ id: "steps", label: "How it works" }]
+      : []),
+    ...(!hasNewFlow && project.caseStudy.flow?.length
+      ? [{ id: "flow", label: "System flow" }]
+      : []),
+    ...(!hasNewFlow
+      ? [
+          { id: "focus", label: "Engineering focus" },
+          { id: "architecture", label: "Architecture & delivery" },
+        ]
+      : []),
+    ...(project.caseStudy.result ? [{ id: "result", label: "Result" }] : []),
+    ...(project.caseStudy.scope ? [{ id: "scope", label: "Project scope" }] : []),
     ...(project.caseStudy.verificationNote
-      ? [{ id: "verification", label: "Verification" }]
+      ? [{ id: "verification", label: "Verification & benchmarks" }]
       : []),
   ];
 
@@ -117,9 +137,9 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   return (
     <main
-      className="min-h-screen bg-[#050507] text-white font-sans relative overflow-x-hidden"
+      className="min-h-screen bg-[#050507] text-[#f2f2f2] font-sans overflow-x-clip"
       style={{
-        background: `radial-gradient(ellipse 55% 38% at 50% 0%, ${project.color}1c, transparent 70%), #050507`,
+        background: `radial-gradient(ellipse 60% 36% at 50% 0%, ${project.color}1c, transparent 70%), radial-gradient(ellipse 40% 30% at 90% 15%, rgba(168,85,247,0.08), transparent 70%), #050507`,
       }}
     >
       <script
@@ -129,44 +149,46 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         }}
       />
 
-      {/* Minimal top bar */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#050507]/85 backdrop-blur-md">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-14 flex items-center justify-between gap-4">
+      {/* Signature dark glass top bar */}
+      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#050507]/85 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
           <Link
             href="/#projects"
-            className="text-xs sm:text-sm font-medium text-white/75 hover:text-white transition-colors shrink-0"
+            className="text-sm text-white/65 hover:text-white transition-colors shrink-0"
           >
             ← Projects
           </Link>
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40 truncate hidden sm:inline">
-            /projects/{project.slug}
+          <span className="text-xs font-mono text-white/35 truncate hidden sm:inline">
+            {project.title}
           </span>
           <a
             href={project.link}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-semibold transition-colors shrink-0 hover:text-white"
-            style={{ color: project.color }}
+            className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#050507] hover:bg-purple-200 transition-colors shrink-0"
           >
-            {project.linkLabel ?? "External"} ↗
+            {project.linkLabel ?? "Open"} ↗
           </a>
         </div>
       </header>
 
-      {/* 3-Column Medium-Style Case Study Shell */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 flex flex-col lg:flex-row lg:items-start gap-10 xl:gap-14">
-        {/* LEFT RAIL — Sticky Table of Contents */}
-        <aside className="hidden lg:block w-52 shrink-0 sticky top-24">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40 mb-3">
-            On this page
+      {/* 3-column layout: Sticky Outline left · Clean Article center · Sticky Links & Tech right */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 lg:grid lg:grid-cols-[190px_minmax(0,1fr)_220px] lg:gap-10 xl:gap-14 items-start">
+        {/* LEFT RAIL — Minimal sticky topic outline */}
+        <aside className="hidden lg:block sticky top-24">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-purple-300/70 mb-4">
+            Outline
           </p>
-          <nav aria-label="Article sections" className="border-l border-white/10">
-            <ul className="space-y-1">
+          <nav
+            aria-label="Article outline"
+            className="border-l border-white/10"
+          >
+            <ul className="space-y-1.5">
               {toc.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="block pl-4 py-1 text-[13px] text-white/55 hover:text-white border-l border-transparent hover:border-purple-400 -ml-px transition-colors"
+                    className="block pl-3.5 py-1 text-[13px] leading-snug text-white/50 hover:text-white border-l-2 border-transparent hover:border-purple-400 -ml-px transition-colors"
                   >
                     {item.label}
                   </a>
@@ -176,64 +198,52 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </nav>
         </aside>
 
-        {/* CENTER COLUMN — Medium-style readable blog article */}
-        <article className="min-w-0 flex-1 max-w-[760px] mx-auto w-full">
-          {/* Article Header */}
-          <div className="mb-8">
-            <div className="inline-flex items-center gap-2 mb-3">
-              <span
-                className="w-2 h-2 rounded-full"
-                style={{
-                  background: project.color,
-                  boxShadow: `0 0 10px ${project.color}`,
-                }}
-              />
-              <span
-                className="font-mono text-[11px] uppercase tracking-[0.18em]"
-                style={{ color: project.color }}
-              >
-                {project.number} · {project.subtitle}
-              </span>
-            </div>
+        {/* CENTER — Readable article only (zero redundancy) */}
+        <article className="min-w-0 max-w-[680px] mx-auto w-full">
+          <p className="font-comforter text-2xl leading-none text-pink-300/85 mb-1">
+            case study {project.number}
+          </p>
+          <p
+            className="font-mono text-[11px] uppercase tracking-[0.16em] mb-3"
+            style={{ color: project.color }}
+          >
+            {project.subtitle} · {project.caseStudy.role}
+          </p>
 
-            <h1
-              className="font-docallisme text-white leading-[0.95] tracking-wide mb-4 break-words"
-              style={{ fontSize: "clamp(36px, 6vw, 64px)" }}
-            >
-              {project.title}
-            </h1>
+          {/* Clean sans heading so hyphens, digits & parens always render sharply */}
+          <h1
+            className="font-sans font-extrabold text-white tracking-[-0.03em] leading-[1.08] mb-4 break-words"
+            style={{ fontSize: "clamp(34px, 5vw, 52px)" }}
+          >
+            {project.title}
+          </h1>
 
-            <p className="text-white/70 text-base sm:text-[19px] leading-relaxed">
-              {project.description}
-            </p>
-          </div>
+          <p className="font-sans text-white/60 text-lg sm:text-[20px] leading-[1.45] pb-8 mb-8 border-b border-white/[0.09]">
+            {project.description}
+          </p>
 
-          {/* Mobile quick links (visible only below lg) */}
-          <div className="lg:hidden flex flex-wrap items-center gap-2.5 pb-6 mb-6 border-b border-white/10">
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 rounded-full text-xs font-semibold bg-white text-black"
-            >
-              {project.linkLabel ?? "View"} ↗
-            </a>
-            {project.links?.map((item) => (
-              <a
-                key={item.url}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-full text-xs font-mono border border-white/15 text-white/80"
-              >
-                {item.label} ↗
-              </a>
-            ))}
-          </div>
+          {/* Mobile collapsible outline */}
+          <details className="lg:hidden mb-8 pb-5 border-b border-white/[0.09]">
+            <summary className="text-xs uppercase tracking-[0.16em] text-white/50 cursor-pointer select-none">
+              Outline ({toc.length} sections)
+            </summary>
+            <ul className="mt-3 space-y-2 pl-2">
+              {toc.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className="text-sm text-white/65 hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
 
-          {/* Media / Diagram Stage */}
+          {/* Hero visual / diagram slot */}
           {project.media && (
-            <figure className="mb-10 rounded-2xl overflow-hidden border border-white/10 bg-[#0a0a0f]">
+            <figure className="mb-10">
               {isVideo ? (
                 <video
                   src={project.media}
@@ -242,295 +252,311 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                   muted
                   playsInline
                   aria-label={project.mediaAlt ?? `${project.title} preview`}
-                  className="w-full max-h-[480px] object-cover block"
+                  className="w-full rounded-sm max-h-[480px] object-cover block"
                 />
               ) : (
-                <div className="relative w-full aspect-[16/9]">
+                <div className="relative w-full aspect-[16/9] overflow-hidden rounded-sm">
                   <Image
                     src={project.media}
                     alt={project.mediaAlt ?? `${project.title} preview`}
                     fill
                     priority
-                    sizes="(max-width: 1024px) 100vw, 760px"
+                    sizes="(max-width: 768px) 100vw, 680px"
                     className="object-cover"
                   />
                 </div>
               )}
               {project.mediaAlt && (
-                <figcaption className="px-4 py-2.5 text-[11px] font-mono text-white/40 border-t border-white/[0.06]">
+                <figcaption className="mt-2.5 text-center text-xs text-white/40 font-sans">
                   {project.mediaAlt}
                 </figcaption>
               )}
             </figure>
           )}
 
-          {/* Prose Sections */}
-          <div className="space-y-10 text-white/80 leading-[1.78]">
-            <section id="overview" className="scroll-mt-24">
-              <h2 className="font-sans text-xl sm:text-2xl font-bold text-white tracking-tight mb-3">
-                Overview
-              </h2>
-              <p className="text-[15px] sm:text-[17px] text-white/75">
-                {project.caseStudy.overview}
-              </p>
-            </section>
-
-            {project.caseStudy.flow && project.caseStudy.flow.length > 0 && (
-              <section id="flow" className="scroll-mt-24">
-                <h2 className="font-sans text-xl sm:text-2xl font-bold text-white tracking-tight mb-3">
-                  Request / System Flow
+          {/* Editorial body — crisp modern sans matching the portfolio */}
+          <div className="font-sans text-[#d8d8de] text-[16px] sm:text-[17px] leading-[1.78] space-y-12">
+            {project.caseStudy.objective && (
+              <section id="objective" className="scroll-mt-24">
+                <h2 className="font-sans text-2xl font-bold text-white tracking-tight mb-3">
+                  Objective
                 </h2>
-                <div className="p-5 rounded-2xl border border-white/10 bg-[#08090e]">
-                  <ol className="flex flex-wrap items-center gap-2">
-                    {project.caseStudy.flow.map((step, idx) => (
-                      <li key={step} className="flex items-center gap-2">
-                        <span
-                          className="px-3 py-1.5 rounded-lg border text-xs font-mono text-white/90 bg-white/[0.025]"
-                          style={{ borderColor: `${project.color}55` }}
-                        >
-                          {step}
-                        </span>
-                        {idx < project.caseStudy.flow!.length - 1 && (
-                          <span
-                            className="font-mono text-xs text-white/35"
-                            aria-hidden="true"
-                          >
-                            →
-                          </span>
-                        )}
-                      </li>
-                    ))}
-                  </ol>
-                  <p className="mt-4 text-[11px] font-mono text-white/35">
-                    Diagram slot — add request lifecycle &amp; component-mapping
-                    images here when ready.
-                  </p>
-                </div>
+                <p>{project.caseStudy.objective}</p>
               </section>
             )}
 
-            <section id="focus" className="scroll-mt-24">
-              <h2 className="font-sans text-xl sm:text-2xl font-bold text-white tracking-tight mb-3">
-                Engineering Focus
-              </h2>
-              <ul className="space-y-3">
-                {project.caseStudy.focus.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-3 text-[15px] sm:text-[16px] text-white/75"
-                  >
-                    <span
-                      className="w-1.5 h-1.5 rounded-full mt-2.5 shrink-0"
-                      style={{ background: project.color }}
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+            <section id="overview" className="scroll-mt-24">
+              {hasNewFlow && (
+                <h2 className="font-sans text-2xl font-bold text-white tracking-tight mb-3">
+                  Intro
+                </h2>
+              )}
+              <p>{project.caseStudy.overview}</p>
             </section>
 
-            <section id="architecture" className="scroll-mt-24">
-              <h2 className="font-sans text-xl sm:text-2xl font-bold text-white tracking-tight mb-3">
-                Architecture &amp; Delivery
-              </h2>
-              <ul className="space-y-3">
-                {project.caseStudy.architecture.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-3 text-[15px] sm:text-[16px] text-white/75"
+            {project.caseStudy.stackChoices &&
+              project.caseStudy.stackChoices.length > 0 && (
+                <section id="stack-why" className="scroll-mt-24">
+                  <h2 className="font-sans text-xl sm:text-2xl font-bold text-white tracking-tight mb-5">
+                    Tech stack &amp; why
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
+                    {project.caseStudy.stackChoices.map((item) => {
+                      const matched =
+                        findSkillIcon(item.name) ??
+                        findSkillIcon(item.name.split(/\s|\+/)[0]);
+                      return (
+                        <div
+                          key={item.name}
+                          className="pb-4 border-b border-white/[0.08]"
+                        >
+                          <div className="flex items-center gap-2 mb-1">
+                            {matched && (
+                              /* eslint-disable-next-line @next/next/no-img-element */
+                              <img
+                                src={matched.icon}
+                                alt=""
+                                aria-hidden="true"
+                                width={15}
+                                height={15}
+                                loading="lazy"
+                                decoding="async"
+                                className="shrink-0"
+                                style={{
+                                  filter: matched.invert
+                                    ? "invert(1) brightness(0.95)"
+                                    : "none",
+                                }}
+                              />
+                            )}
+                            <span className="font-sans text-[15px] font-semibold text-white tracking-tight">
+                              {item.name}
+                            </span>
+                          </div>
+                          <p className="font-sans text-[13.5px] font-normal text-white/55 leading-relaxed">
+                            {item.reason}
+                          </p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+
+            {project.caseStudy.steps && project.caseStudy.steps.length > 0 && (
+              <section id="steps" className="scroll-mt-24">
+                <h2 className="font-sans text-2xl font-bold text-white tracking-tight mb-5">
+                  How it works
+                </h2>
+                <ol className="space-y-4">
+                  {project.caseStudy.steps.map((step, idx) => (
+                    <li
+                      key={step.title}
+                      className="flex items-start gap-4 pb-4 border-b border-white/[0.06] last:border-b-0 last:pb-0"
+                    >
+                      <span
+                        className="font-mono text-xs mt-1 shrink-0"
+                        style={{ color: project.color }}
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-semibold text-white leading-snug">
+                          {step.title}
+                        </p>
+                        {step.note && (
+                          <p className="text-[15px] text-white/65 leading-relaxed mt-1">
+                            {step.note}
+                          </p>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+
+            {!hasNewFlow &&
+              project.caseStudy.flow &&
+              project.caseStudy.flow.length > 0 && (
+                <section id="flow" className="scroll-mt-24">
+                  <h2 className="font-sans text-2xl font-bold text-white tracking-tight mb-4">
+                    System flow
+                  </h2>
+                  <p
+                    className="font-mono text-[13px] sm:text-[14px] text-white/80 leading-[2] border-l-2 pl-5 py-1"
+                    style={{ borderColor: `${project.color}aa` }}
                   >
-                    <span className="font-mono text-xs text-white/40 mt-1.5 shrink-0">
-                      →
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
+                    {project.caseStudy.flow.join("  →  ")}
+                  </p>
+                  <p className="mt-3 font-sans text-xs text-white/40 italic">
+                    Diagram placeholder — add your request lifecycle &amp;
+                    component-mapping images here whenever ready.
+                  </p>
+                </section>
+              )}
+
+            {!hasNewFlow && (
+              <>
+                <section id="focus" className="scroll-mt-24">
+                  <h2 className="font-sans text-2xl font-bold text-white tracking-tight mb-4">
+                    Engineering focus
+                  </h2>
+                  <ul className="space-y-4 list-disc pl-6 marker:text-white/35">
+                    {project.caseStudy.focus.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+
+                <section id="architecture" className="scroll-mt-24">
+                  <h2 className="font-sans text-2xl font-bold text-white tracking-tight mb-4">
+                    Architecture &amp; delivery
+                  </h2>
+                  <ul className="space-y-4 list-disc pl-6 marker:text-white/35">
+                    {project.caseStudy.architecture.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+              </>
+            )}
+
+            {project.caseStudy.result && (
+              <section id="result" className="scroll-mt-24">
+                <h2 className="font-sans text-2xl font-bold text-white tracking-tight mb-3">
+                  Result
+                </h2>
+                <p>{project.caseStudy.result}</p>
+              </section>
+            )}
 
             {project.caseStudy.scope && (
-              <section
-                id="scope"
-                className="scroll-mt-24 p-6 rounded-2xl border border-white/10 bg-white/[0.02] space-y-5"
-              >
-                <h2 className="font-sans text-xl font-bold text-white tracking-tight">
-                  Project Scope &amp; Engineering Decisions
+              <section id="scope" className="scroll-mt-24 space-y-6">
+                <h2 className="font-sans text-2xl font-bold text-white tracking-tight">
+                  Project scope &amp; decisions
                 </h2>
-                <p className="text-[15px] text-white/75">
-                  {project.caseStudy.scope.objective}
-                </p>
+                <p>{project.caseStudy.scope.objective}</p>
 
-                <div className="space-y-4 pt-3 border-t border-white/10">
-                  <div>
-                    <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-emerald-300/90 mb-2">
-                      Implemented
-                    </h3>
-                    <ul className="space-y-1.5">
-                      {project.caseStudy.scope.implemented.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2 text-sm text-white/75"
-                        >
-                          <span className="text-emerald-400 shrink-0">✓</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                <div>
+                  <h3 className="font-sans text-base font-semibold text-white mb-2.5">
+                    What was implemented
+                  </h3>
+                  <ul className="space-y-2.5 list-disc pl-6 marker:text-emerald-400/70">
+                    {project.caseStudy.scope.implemented.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
 
-                  <div>
-                    <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/50 mb-2">
-                      Out of Scope
-                    </h3>
-                    <ul className="space-y-1.5">
-                      {project.caseStudy.scope.outOfScope.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2 text-sm text-white/65"
-                        >
-                          <span className="text-white/35 shrink-0">—</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                <div>
+                  <h3 className="font-sans text-base font-semibold text-white mb-2.5">
+                    Out of scope
+                  </h3>
+                  <ul className="space-y-2.5 list-disc pl-6 marker:text-white/35">
+                    {project.caseStudy.scope.outOfScope.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
 
-                  <div>
-                    <h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-purple-300/90 mb-2">
-                      Production Considerations
-                    </h3>
-                    <ul className="space-y-1.5">
-                      {project.caseStudy.scope.productionConsiderations.map(
-                        (item) => (
-                          <li key={item} className="text-sm text-white/65">
-                            → {item}
-                          </li>
-                        )
-                      )}
-                    </ul>
-                  </div>
+                <div>
+                  <h3 className="font-sans text-base font-semibold text-white mb-2.5">
+                    Production considerations
+                  </h3>
+                  <ul className="space-y-2.5 list-disc pl-6 marker:text-purple-300/70">
+                    {project.caseStudy.scope.productionConsiderations.map(
+                      (item) => (
+                        <li key={item}>{item}</li>
+                      )
+                    )}
+                  </ul>
                 </div>
               </section>
             )}
 
             {project.caseStudy.verificationNote && (
-              <section
-                id="verification"
-                className="scroll-mt-24 px-5 py-4 rounded-xl border border-white/10 bg-white/[0.015]"
-              >
-                <h2 className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45 mb-1.5">
-                  Verification &amp; Benchmarks
+              <section id="verification" className="scroll-mt-24">
+                <h2 className="font-sans text-2xl font-bold text-white tracking-tight mb-3">
+                  Verification &amp; benchmarks
                 </h2>
-                <p className="text-sm text-white/65 leading-relaxed">
+                <blockquote className="border-l-2 border-white/25 pl-5 italic text-white/65">
                   {project.caseStudy.verificationNote}
-                </p>
+                </blockquote>
               </section>
             )}
           </div>
 
-          {/* Prev / Next Navigation */}
+          {/* Flat Prev / Next */}
           <nav
             aria-label="Project navigation"
-            className="mt-14 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4"
+            className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 font-sans"
           >
-            <Link
-              href={`/projects/${prevProject.slug}`}
-              className="p-4 rounded-xl border border-white/10 hover:border-white/25 bg-white/[0.02] transition-colors"
-            >
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 block mb-1">
+            <Link href={`/projects/${prevProject.slug}`} className="group">
+              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-white/35 block mb-1">
                 ← Previous
               </span>
-              <span className="text-base font-semibold text-white">
+              <span className="text-base font-medium text-white/80 group-hover:text-white transition-colors">
                 {prevProject.title}
               </span>
             </Link>
             <Link
               href={`/projects/${nextProject.slug}`}
-              className="p-4 rounded-xl border border-white/10 hover:border-white/25 bg-white/[0.02] sm:text-right transition-colors"
+              className="group sm:text-right"
             >
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 block mb-1">
+              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-white/35 block mb-1">
                 Next →
               </span>
-              <span className="text-base font-semibold text-white">
+              <span className="text-base font-medium text-white/80 group-hover:text-white transition-colors">
                 {nextProject.title}
               </span>
             </Link>
           </nav>
         </article>
 
-        {/* RIGHT RAIL — Sticky Artifacts, Links & Metadata */}
-        <aside className="w-full lg:w-64 shrink-0 lg:sticky lg:top-24 space-y-5">
-          {/* Details */}
-          <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mb-1">
-                Role
-              </p>
-              <p className="text-sm font-medium text-white/90">
-                {project.caseStudy.role}
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mb-1">
-                Category
-              </p>
-              <p className="text-sm font-medium text-white/90">
-                {project.caseStudy.category}
-              </p>
-            </div>
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mb-1">
-                Author
-              </p>
-              <p className="text-sm font-medium text-white/90">
-                {SITE.name}
-                <span className="block text-xs text-white/45">
-                  {SITE.stageName}
-                </span>
-              </p>
-            </div>
+        {/* RIGHT RAIL — Sticky Links & Technologies (always visible, zero boxes) */}
+        <aside className="mt-12 pt-8 border-t border-white/10 lg:mt-0 lg:pt-0 lg:border-t-0 lg:sticky lg:top-24 space-y-8">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-purple-300/70 mb-3">
+              Links &amp; repos
+            </p>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white hover:text-purple-300 underline underline-offset-4 transition-colors"
+                >
+                  {project.linkLabel ?? "View Source"} ↗
+                </a>
+              </li>
+              {project.links?.map((item) => (
+                <li key={item.url}>
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white/65 hover:text-white underline underline-offset-4 transition-colors"
+                  >
+                    {item.label} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Artifacts / Links */}
-          <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-2.5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mb-2">
-              Links &amp; Repos
+          <div className="pt-6 border-t border-white/10">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mb-3.5">
+              Technologies
             </p>
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-white text-black hover:bg-purple-200 text-xs font-semibold transition-colors"
-            >
-              <span>{project.linkLabel ?? "View Source"}</span>
-              <span>↗</span>
-            </a>
-            {project.links?.map((item) => (
-              <a
-                key={item.url}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-xl border border-white/12 bg-white/[0.02] hover:border-purple-400/55 text-xs font-mono text-white/80 hover:text-white transition-colors"
-              >
-                <span className="truncate">{item.label}</span>
-                <span>↗</span>
-              </a>
-            ))}
-          </div>
-
-          {/* Stack */}
-          <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02]">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mb-3">
-              Stack
-            </p>
-            <div className="flex flex-wrap gap-2">
+            <ul className="space-y-2.5">
               {project.tags.map((tag) => {
                 const matched = findSkillIcon(tag);
                 return (
-                  <span
+                  <li
                     key={tag}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/12 bg-white/[0.03] font-mono text-[11px] text-white/80"
+                    className="flex items-center gap-2.5 font-mono text-xs text-white/75"
                   >
                     {matched && (
                       /* eslint-disable-next-line @next/next/no-img-element */
@@ -538,11 +564,11 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                         src={matched.icon}
                         alt=""
                         aria-hidden="true"
-                        width={12}
-                        height={12}
+                        width={14}
+                        height={14}
                         loading="lazy"
                         decoding="async"
-                        className="shrink-0"
+                        className="shrink-0 opacity-90"
                         style={{
                           filter: matched.invert
                             ? "invert(1) brightness(0.95)"
@@ -550,10 +576,21 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                         }}
                       />
                     )}
-                    {tag}
-                  </span>
+                    <span>{tag}</span>
+                  </li>
                 );
               })}
+            </ul>
+          </div>
+          <div className="pt-6 border-t border-white/10">
+            <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 ring-1 ring-white/15">
+              <Image
+                src="/images/meava.png"
+                alt={SITE.name}
+                fill
+                sizes="32px"
+                className="object-cover"
+              />
             </div>
           </div>
         </aside>

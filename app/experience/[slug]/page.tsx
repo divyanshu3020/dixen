@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { experiences, getExperienceBySlug } from "@/data/portfolio";
@@ -60,15 +61,30 @@ export default async function ExperienceDetailPage({
     experiences[(currentIndex - 1 + experiences.length) % experiences.length];
   const nextExp = experiences[(currentIndex + 1) % experiences.length];
 
+  const hasIssues = Boolean(exp.detail.issues?.length);
   const toc = [
     { id: "overview", label: "Overview" },
-    ...(exp.detail.timeline.length
-      ? [{ id: "story", label: "What I Worked On" }]
+    ...(exp.detail.workingSpecs?.length
+      ? [{ id: "specs", label: "Working specs" }]
       : []),
-    ...(exp.detail.diagramNote ? [{ id: "diagrams", label: "Diagrams" }] : []),
-    ...(exp.detail.methodologyNote
-      ? [{ id: "notes", label: "Notes" }]
-      : []),
+    ...(hasIssues
+      ? exp.detail.issues!.map((issue, idx) => ({
+          id: `issue-${idx}`,
+          label: issue.title,
+        }))
+      : [
+          ...(exp.detail.metrics?.length
+            ? [{ id: "impact", label: "Key impact" }]
+            : []),
+          ...exp.detail.timeline.map((step, idx) => ({
+            id: `section-${idx}`,
+            label: step.title,
+          })),
+          ...(exp.detail.diagramNote
+            ? [{ id: "diagrams", label: "Diagrams" }]
+            : []),
+        ]),
+    ...(exp.detail.methodologyNote ? [{ id: "notes", label: "Notes" }] : []),
   ];
 
   const jsonLd = {
@@ -97,9 +113,9 @@ export default async function ExperienceDetailPage({
 
   return (
     <main
-      className="min-h-screen bg-[#050507] text-white font-sans relative overflow-x-hidden"
+      className="min-h-screen bg-[#050507] text-[#f2f2f2] font-sans overflow-x-clip"
       style={{
-        background: `radial-gradient(ellipse 55% 38% at 50% 0%, ${exp.color}1c, transparent 70%), #050507`,
+        background: `radial-gradient(ellipse 60% 36% at 50% 0%, ${exp.color}1c, transparent 70%), radial-gradient(ellipse 40% 30% at 90% 15%, rgba(236,72,153,0.07), transparent 70%), #050507`,
       }}
     >
       <script
@@ -109,44 +125,46 @@ export default async function ExperienceDetailPage({
         }}
       />
 
-      {/* Minimal top bar */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#050507]/85 backdrop-blur-md">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-14 flex items-center justify-between gap-4">
+      {/* Signature dark glass top bar */}
+      <header className="sticky top-0 z-30 border-b border-white/[0.08] bg-[#050507]/85 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
           <Link
             href="/#experience"
-            className="text-xs sm:text-sm font-medium text-white/75 hover:text-white transition-colors shrink-0"
+            className="text-sm text-white/65 hover:text-white transition-colors shrink-0"
           >
             ← Experience
           </Link>
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/40 truncate hidden sm:inline">
-            /experience/{exp.slug}
+          <span className="text-xs font-mono text-white/35 truncate hidden sm:inline">
+            {exp.company}
           </span>
           <a
             href={SITE.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-semibold transition-colors shrink-0 hover:text-white"
-            style={{ color: exp.color }}
+            className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#050507] hover:bg-purple-200 transition-colors shrink-0"
           >
             Resume ↗
           </a>
         </div>
       </header>
 
-      {/* 3-Column Medium-Style Experience Story Shell */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14 flex flex-col lg:flex-row lg:items-start gap-10 xl:gap-14">
-        {/* LEFT RAIL — Sticky TOC */}
-        <aside className="hidden lg:block w-52 shrink-0 sticky top-24">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/40 mb-3">
-            On this page
+      {/* 3-column layout: Sticky Outline left · Clean Story center · Sticky Company & Tech right */}
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 py-12 lg:py-16 lg:grid lg:grid-cols-[190px_minmax(0,1fr)_220px] lg:gap-10 xl:gap-14 items-start">
+        {/* LEFT RAIL — Minimal sticky topic outline */}
+        <aside className="hidden lg:block sticky top-24">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-purple-300/70 mb-4">
+            Outline
           </p>
-          <nav aria-label="Article sections" className="border-l border-white/10">
-            <ul className="space-y-1">
+          <nav
+            aria-label="Article outline"
+            className="border-l border-white/10"
+          >
+            <ul className="space-y-1.5">
               {toc.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
-                    className="block pl-4 py-1 text-[13px] text-white/55 hover:text-white border-l border-transparent hover:border-purple-400 -ml-px transition-colors"
+                    className="block pl-3.5 py-1 text-[13px] leading-snug text-white/50 hover:text-white border-l-2 border-transparent hover:border-purple-400 -ml-px transition-colors"
                   >
                     {item.label}
                   </a>
@@ -156,250 +174,295 @@ export default async function ExperienceDetailPage({
           </nav>
         </aside>
 
-        {/* CENTER COLUMN — Medium-style readable article */}
-        <article className="min-w-0 flex-1 max-w-[760px] mx-auto w-full">
-          {/* Header */}
-          <div className="mb-8">
-            <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span
-                className="w-2 h-2 rounded-full"
-                style={{
-                  background: exp.color,
-                  boxShadow: `0 0 10px ${exp.color}`,
-                }}
-              />
-              <span
-                className="font-mono text-[11px] uppercase tracking-[0.18em]"
-                style={{ color: exp.color }}
-              >
-                {exp.companyLinks && exp.companyLinks.length > 0
-                  ? exp.companyLinks.map((cl, idx) => (
-                      <span key={cl.url}>
-                        <a
-                          href={cl.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="hover:text-white underline decoration-current/40 underline-offset-4 transition-colors"
-                        >
-                          {cl.label}
-                        </a>
-                        {idx < exp.companyLinks!.length - 1 && " / "}
-                      </span>
-                    ))
-                  : exp.company}
-              </span>
-              {exp.current && (
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300">
-                  Current
-                </span>
-              )}
-            </div>
+        {/* CENTER — Readable story only (zero redundancy) */}
+        <article className="min-w-0 max-w-[680px] mx-auto w-full">
+          <p className="font-comforter text-2xl leading-none text-pink-300/85 mb-1">
+            work story
+          </p>
+          <p
+            className="font-mono text-[11px] uppercase tracking-[0.14em] mb-3"
+            style={{ color: exp.color }}
+          >
+            {exp.period} · {exp.type ?? "Role"} · {exp.location}
+          </p>
 
-            <h1
-              className="font-docallisme text-white leading-[0.95] tracking-wide mb-4"
-              style={{ fontSize: "clamp(32px, 5.5vw, 58px)" }}
-            >
-              {exp.role}
-            </h1>
+          {/* Clean sans heading so hyphens, digits & parens like (SDE-1) render crisply */}
+          <h1
+            className="font-sans font-extrabold text-white tracking-[-0.03em] leading-[1.08] pb-8 mb-8 border-b border-white/[0.09]"
+            style={{ fontSize: "clamp(30px, 4.8vw, 48px)" }}
+          >
+            {exp.role}
+          </h1>
 
-            <p className="text-white/60 font-mono text-xs">
-              {exp.period} · {exp.type ?? "Role"} · {exp.location}
-            </p>
-          </div>
+          {/* Mobile collapsible outline */}
+          <details className="lg:hidden mb-8 pb-5 border-b border-white/[0.09]">
+            <summary className="text-xs uppercase tracking-[0.16em] text-white/50 cursor-pointer select-none">
+              Outline ({toc.length} sections)
+            </summary>
+            <ul className="mt-3 space-y-2 pl-2">
+              {toc.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className="text-sm text-white/65 hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
 
-          {/* Prose Content */}
-          <div className="space-y-10 text-white/80 leading-[1.78]">
+          {/* Editorial body — crisp modern sans matching the portfolio */}
+          <div className="font-sans text-[#d8d8de] text-[16px] sm:text-[17px] leading-[1.78] space-y-12">
             <section id="overview" className="scroll-mt-24">
-              <h2 className="font-sans text-xl sm:text-2xl font-bold text-white tracking-tight mb-3">
-                Overview
-              </h2>
-              <p className="text-[15px] sm:text-[17px] text-white/75">
-                {exp.detail.overview}
-              </p>
+              <p>{exp.detail.overview}</p>
             </section>
 
-            {/* Work Progression Narrative */}
-            <section id="story" className="scroll-mt-24">
-              <h2 className="font-sans text-xl sm:text-2xl font-bold text-white tracking-tight mb-5">
-                What I Worked On
-              </h2>
+            {/* Working specs (when provided) */}
+            {exp.detail.workingSpecs && exp.detail.workingSpecs.length > 0 && (
+              <section id="specs" className="scroll-mt-24">
+                <h2 className="font-sans text-2xl font-bold text-white tracking-tight mb-4">
+                  Working specs
+                </h2>
+                <ul className="space-y-3 list-disc pl-6 marker:text-white/35">
+                  {exp.detail.workingSpecs.map((item) => (
+                    <li key={item} className="text-[17px] sm:text-[18px]">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-              <div className="relative pl-6 sm:pl-8 space-y-8">
-                <div
-                  className="absolute left-[7px] top-2 bottom-2 w-px pointer-events-none"
-                  style={{
-                    background: `linear-gradient(to bottom, ${exp.color}, rgba(168,85,247,0.35), rgba(255,255,255,0.08))`,
-                  }}
-                />
-
-                {exp.detail.timeline.map((step) => (
-                  <div key={step.phase} className="relative">
-                    <span
-                      className="absolute -left-[22px] sm:-left-[30px] top-2 w-2.5 h-2.5 rounded-full border-2 border-[#050507]"
-                      style={{
-                        background: exp.color,
-                        boxShadow: `0 0 10px ${exp.color}aa`,
-                      }}
-                    />
-                    <span
-                      className="font-mono text-[10px] uppercase tracking-[0.18em] block mb-1"
+            {/* Structured problem -> thought process -> diagram -> solution -> results narrative */}
+            {hasIssues ? (
+              exp.detail.issues!.map((issue, idx) => (
+                <section
+                  key={issue.title}
+                  id={`issue-${idx}`}
+                  className="scroll-mt-24 pt-10 border-t border-white/10 space-y-6"
+                >
+                  <div>
+                    <p
+                      className="font-mono text-[11px] uppercase tracking-[0.16em] mb-2"
                       style={{ color: exp.color }}
                     >
-                      {step.phase}
-                    </span>
-                    <h3 className="text-lg sm:text-xl font-semibold text-white mb-2">
-                      {step.title}
-                    </h3>
-                    <p className="text-[15px] sm:text-[16px] text-white/75 leading-[1.75] mb-3">
-                      {step.detail}
+                      {issue.label}
                     </p>
-                    <div className="flex flex-wrap gap-x-3 gap-y-1">
-                      {step.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="font-mono text-[11px] text-white/45"
-                        >
-                          #{tag.toLowerCase().replace(/\s+/g, "-")}
-                        </span>
+                    <h2 className="font-sans text-2xl sm:text-[28px] font-bold text-white tracking-tight leading-snug">
+                      {issue.title}
+                    </h2>
+                  </div>
+
+                  <div>
+                    <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.1em] text-white/50 mb-2">
+                      The issue
+                    </h3>
+                    <p>{issue.problem}</p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.1em] text-white/50 mb-2">
+                      Thought process
+                    </h3>
+                    <p>{issue.thoughtProcess}</p>
+                  </div>
+
+                  {issue.diagramImage ? (
+                    <figure className="py-2">
+                      <div className="relative w-full aspect-[16/9] overflow-hidden rounded-sm">
+                        <Image
+                          src={issue.diagramImage}
+                          alt={
+                            issue.diagramAlt ??
+                            `${issue.title} system design diagram`
+                          }
+                          fill
+                          sizes="(max-width: 768px) 100vw, 680px"
+                          className="object-contain bg-black/40"
+                        />
+                      </div>
+                      {issue.diagramAlt && (
+                        <figcaption className="mt-2.5 text-center font-sans text-xs text-white/40">
+                          {issue.diagramAlt}
+                        </figcaption>
+                      )}
+                    </figure>
+                  ) : issue.diagramPlaceholder ? (
+                    <blockquote
+                      className="border-l-2 pl-5 py-1 italic font-sans text-sm text-white/45"
+                      style={{ borderColor: `${exp.color}80` }}
+                    >
+                      {issue.diagramPlaceholder}
+                    </blockquote>
+                  ) : null}
+
+                  <div>
+                    <h3 className="font-sans text-sm font-semibold uppercase tracking-[0.1em] text-white/50 mb-2">
+                      How I solved it
+                    </h3>
+                    <p>{issue.solution}</p>
+                  </div>
+
+                  {issue.results && issue.results.length > 0 && (
+                    <div className="pt-4 pb-2 border-t border-white/[0.08] font-sans grid grid-cols-1 sm:grid-cols-3 gap-6">
+                      {issue.results.map((m) => (
+                        <div key={m.label}>
+                          <p
+                            className="text-3xl font-bold leading-none"
+                            style={{ color: exp.color }}
+                          >
+                            {m.value}
+                          </p>
+                          <p className="text-sm text-white/80 mt-1.5">
+                            {m.label}
+                          </p>
+                          {m.sub && (
+                            <p className="text-xs text-white/40 mt-0.5">
+                              {m.sub}
+                            </p>
+                          )}
+                        </div>
                       ))}
                     </div>
-                  </div>
-                ))}
-              </div>
-            </section>
+                  )}
+                </section>
+              ))
+            ) : (
+              <>
+                {/* Impact numbers as clean flat editorial row */}
+                {exp.detail.metrics && exp.detail.metrics.length > 0 && (
+                  <section
+                    id="impact"
+                    className="scroll-mt-24 py-6 border-y border-white/10 font-sans grid grid-cols-1 sm:grid-cols-3 gap-6"
+                  >
+                    {exp.detail.metrics.map((m) => (
+                      <div key={m.label}>
+                        <p className="text-3xl font-bold text-white leading-none">
+                          {m.value}
+                        </p>
+                        <p className="text-sm text-white/75 mt-1.5">
+                          {m.label}
+                        </p>
+                        {m.sub && (
+                          <p className="text-xs text-white/40 mt-0.5">
+                            {m.sub}
+                          </p>
+                        )}
+                      </div>
+                    ))}
+                  </section>
+                )}
 
-            {/* Diagram placeholder slot for request lifecycle & component mapping */}
-            {exp.detail.diagramNote && (
-              <section
-                id="diagrams"
-                className="scroll-mt-24 p-6 rounded-2xl border border-dashed border-white/15 bg-white/[0.015]"
-              >
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45 mb-2">
-                  Architecture &amp; Lifecycle Diagrams
-                </p>
-                <p className="text-sm text-white/55 leading-relaxed">
-                  {exp.detail.diagramNote}
-                </p>
-              </section>
+                {/* Milestones as clean headings + readable serif paragraphs */}
+                {exp.detail.timeline.map((step, idx) => (
+                  <section
+                    key={step.phase}
+                    id={`section-${idx}`}
+                    className="scroll-mt-24"
+                  >
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/35 mb-2">
+                      {step.phase}
+                    </p>
+                    <h2 className="font-sans text-2xl sm:text-[26px] font-bold text-white tracking-tight leading-snug mb-3">
+                      {step.title}
+                    </h2>
+                    <p>{step.detail}</p>
+                  </section>
+                ))}
+
+                {/* Quiet diagram placeholder */}
+                {exp.detail.diagramNote && (
+                  <section id="diagrams" className="scroll-mt-24">
+                    <h2 className="font-sans text-2xl font-bold text-white tracking-tight mb-3">
+                      Architecture &amp; lifecycle diagrams
+                    </h2>
+                    <blockquote className="border-l-2 border-white/25 pl-5 italic text-white/55 text-[17px]">
+                      {exp.detail.diagramNote}
+                    </blockquote>
+                  </section>
+                )}
+              </>
             )}
 
-            {/* Measurement note */}
+            {/* Measurement / context note */}
             {exp.detail.methodologyNote && (
-              <section
-                id="notes"
-                className="scroll-mt-24 px-5 py-4 rounded-xl border border-white/10 bg-white/[0.015]"
-              >
-                <h2 className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45 mb-1.5">
-                  Measurement &amp; Context Note
+              <section id="notes" className="scroll-mt-24">
+                <h2 className="font-sans text-2xl font-bold text-white tracking-tight mb-3">
+                  Measurement note
                 </h2>
-                <p className="text-sm text-white/65 leading-relaxed">
+                <blockquote className="border-l-2 border-white/25 pl-5 italic text-white/60 text-[17px]">
                   {exp.detail.methodologyNote}
-                </p>
+                </blockquote>
               </section>
             )}
           </div>
 
-          {/* Prev / Next Navigation */}
+          {/* Flat Prev / Next */}
           <nav
             aria-label="Experience navigation"
-            className="mt-14 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-4"
+            className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 font-sans"
           >
-            <Link
-              href={`/experience/${prevExp.slug}`}
-              className="p-4 rounded-xl border border-white/10 hover:border-white/25 bg-white/[0.02] transition-colors"
-            >
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 block mb-1">
+            <Link href={`/experience/${prevExp.slug}`} className="group">
+              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-white/35 block mb-1">
                 ← Previous
               </span>
-              <span className="text-sm font-semibold text-white block">
+              <span className="text-base font-medium text-white/80 group-hover:text-white transition-colors block">
                 {prevExp.role}
               </span>
-              <span className="text-xs text-purple-300/80">
-                {prevExp.company}
-              </span>
+              <span className="text-xs text-white/40">{prevExp.company}</span>
             </Link>
             <Link
               href={`/experience/${nextExp.slug}`}
-              className="p-4 rounded-xl border border-white/10 hover:border-white/25 bg-white/[0.02] sm:text-right transition-colors"
+              className="group sm:text-right"
             >
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 block mb-1">
+              <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-white/35 block mb-1">
                 Next →
               </span>
-              <span className="text-sm font-semibold text-white block">
+              <span className="text-base font-medium text-white/80 group-hover:text-white transition-colors block">
                 {nextExp.role}
               </span>
-              <span className="text-xs text-purple-300/80">
-                {nextExp.company}
-              </span>
+              <span className="text-xs text-white/40">{nextExp.company}</span>
             </Link>
           </nav>
         </article>
 
-        {/* RIGHT RAIL — Sticky Artifacts, Company Links & Metrics */}
-        <aside className="w-full lg:w-64 shrink-0 lg:sticky lg:top-24 space-y-5">
-          {/* Metrics artifact (when present, e.g., Property.new SDE-1) */}
-          {exp.detail.metrics && exp.detail.metrics.length > 0 && (
-            <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-4">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-pink-300/85">
-                Impact Snapshot
-              </p>
-              {exp.detail.metrics.map((m) => (
-                <div
-                  key={m.label}
-                  className="pb-3 border-b border-white/[0.08] last:pb-0 last:border-b-0"
-                >
-                  <p
-                    className="font-sans text-2xl font-bold leading-none"
-                    style={{ color: exp.color }}
-                  >
-                    {m.value}
-                  </p>
-                  <p className="text-xs font-medium text-white/85 mt-1">
-                    {m.label}
-                  </p>
-                  {m.sub && (
-                    <p className="font-mono text-[10px] text-white/40 mt-0.5">
-                      {m.sub}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Company Links */}
+        {/* RIGHT RAIL — Sticky Company Links & Technologies (always visible, zero boxes) */}
+        <aside className="mt-12 pt-8 border-t border-white/10 lg:mt-0 lg:pt-0 lg:border-t-0 lg:sticky lg:top-24 space-y-8">
           {exp.companyLinks && exp.companyLinks.length > 0 && (
-            <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02] space-y-2.5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mb-2">
-                Company Website
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-purple-300/70 mb-3">
+                Company
               </p>
-              {exp.companyLinks.map((cl) => (
-                <a
-                  key={cl.url}
-                  href={cl.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-between px-3.5 py-2 rounded-xl border border-white/12 bg-white/[0.02] hover:border-purple-400/55 text-xs font-medium text-white/85 hover:text-white transition-colors"
-                >
-                  <span>{cl.label}</span>
-                  <span>↗</span>
-                </a>
-              ))}
+              <ul className="space-y-2.5 text-sm">
+                {exp.companyLinks.map((cl) => (
+                  <li key={cl.url}>
+                    <a
+                      href={cl.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white hover:text-purple-300 underline underline-offset-4 transition-colors"
+                    >
+                      {cl.label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
-          {/* Stack */}
-          <div className="p-5 rounded-2xl border border-white/10 bg-white/[0.02]">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mb-3">
-              Technologies Used
+          <div className="pt-6 border-t border-white/10">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40 mb-3.5">
+              Technologies
             </p>
-            <div className="flex flex-wrap gap-2">
+            <ul className="space-y-2.5">
               {exp.tags.map((tag) => {
                 const matched = findSkillIcon(tag);
                 return (
-                  <span
+                  <li
                     key={tag}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-white/12 bg-white/[0.03] font-mono text-[11px] text-white/80"
+                    className="flex items-center gap-2.5 font-mono text-xs text-white/75"
                   >
                     {matched && (
                       /* eslint-disable-next-line @next/next/no-img-element */
@@ -407,11 +470,11 @@ export default async function ExperienceDetailPage({
                         src={matched.icon}
                         alt=""
                         aria-hidden="true"
-                        width={12}
-                        height={12}
+                        width={14}
+                        height={14}
                         loading="lazy"
                         decoding="async"
-                        className="shrink-0"
+                        className="shrink-0 opacity-90"
                         style={{
                           filter: matched.invert
                             ? "invert(1) brightness(0.95)"
@@ -419,10 +482,21 @@ export default async function ExperienceDetailPage({
                         }}
                       />
                     )}
-                    {tag}
-                  </span>
+                    <span>{tag}</span>
+                  </li>
                 );
               })}
+            </ul>
+          </div>
+          <div className="pt-6 border-t border-white/10">
+            <div className="relative w-8 h-8 rounded-full overflow-hidden shrink-0 ring-1 ring-white/15">
+              <Image
+                src="/images/meava.png"
+                alt={SITE.name}
+                fill
+                sizes="32px"
+                className="object-cover"
+              />
             </div>
           </div>
         </aside>

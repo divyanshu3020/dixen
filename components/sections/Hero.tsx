@@ -129,7 +129,7 @@ export default function Hero() {
 
         {/* Clear scannable role + concise bio */}
         <p className="font-sans text-white/90 text-base sm:text-lg font-medium mt-4">
-          Full Stack Developer
+          Software Development Engineer (SDE)
         </p>
         <p className="font-sans text-white/55 text-sm leading-relaxed max-w-md mt-2">
           Building scalable web apps, backend microservices, and AI/RAG tools with
