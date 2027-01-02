@@ -38,6 +38,16 @@ body {
   overflow-x: clip;
 }
 
+::selection {
+  background-color: rgba(192, 132, 252, 0.28);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background-color: rgba(192, 132, 252, 0.28);
+  color: #ffffff;
+}
+
 /* Lightweight reusable scroll reveal */
 .reveal {
   opacity: 0;
