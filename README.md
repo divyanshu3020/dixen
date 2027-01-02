@@ -1,6 +1,6 @@
 # Divyanshu Singh — Divv the Dev
 
-> Full Stack Developer — building scalable web apps, backend microservices, AI/RAG tools, and clean interfaces.
+> Software Development Engineer (SDE) — building scalable web apps, backend microservices, media pipelines, and AI/RAG tools.
 
 **[→ Live Site](https://dixen.vercel.app)** · **[→ Resume (PDF)](https://dixen.vercel.app/sept_2026_cv.pdf)**
 

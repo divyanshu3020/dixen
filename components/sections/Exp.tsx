@@ -98,6 +98,21 @@ export default function Experience() {
                     {exp.description}
                   </p>
 
+                  {/* Compact verified highlights (shown only when present, e.g. SDE-1) */}
+                  {exp.highlights && exp.highlights.length > 0 && (
+                    <ul className="mt-2.5 space-y-1 max-w-2xl">
+                      {exp.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 font-sans text-[12.5px] text-white/75 leading-relaxed"
+                        >
+                          <span className="w-1 h-1 rounded-full bg-teal-400/80 mt-2 shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
                   {/* Quiet action row with subtle skill icons */}
                   <div className="mt-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                     <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">

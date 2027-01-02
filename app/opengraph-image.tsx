@@ -89,7 +89,7 @@ export default function OpenGraphImage() {
               color: "#d8b4fe",
             }}
           >
-            Full Stack Software Engineer &amp; UI/UX Designer
+            Software Development Engineer (SDE)
           </div>
           <div
             style={{
@@ -116,7 +116,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>dixen.vercel.app</span>
-          <span style={{ color: "#f9a8d4" }}>8 Projects &amp; Case Studies →</span>
+          <span style={{ color: "#f9a8d4" }}>6 Experience Stories · 8 Projects →</span>
         </div>
       </div>
     ),

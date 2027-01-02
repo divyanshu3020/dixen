@@ -83,7 +83,7 @@ function buildJsonLd() {
     "@type": "Person",
     "@id": `${SITE.url}/#person`,
     name: SITE.name,
-    alternateName: [SITE.alternateName, SITE.stageName],
+    alternateName: SITE.stageName,
     url: SITE.url,
     image: `${SITE.url}/images/meava.png`,
     email: `mailto:${SITE.email}`,

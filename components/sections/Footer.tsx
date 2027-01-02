@@ -111,7 +111,7 @@ const VIBES = [
 ];
 
 const STATS = [
-  { value: "2+", label: "Years" },
+  { value: "1.5+", label: "Yrs Exp" },
   { value: "3+", label: "Miles/day" },
   { value: "70kg", label: "Bench PR" },
   { value: "99+", label: "Coffees" },

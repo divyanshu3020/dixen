@@ -1,14 +1,15 @@
-# Divyanshu Singh (Divv / Divv the Dev) — Full Portfolio Context
+# Divyanshu Singh — Divv the Dev (Full Portfolio Context)
 
+Real Name: Divyanshu Singh
+Stage Name: Divv the Dev
 Canonical URL: https://dixen.vercel.app
-Stage Name: Divv the Dev (nickname: Divv)
 Project Naming Convention: `divx*` (e.g. `divxurlshortner`, `divxrag`, `divxidentity`)
-Primary Role: Full Stack Software Engineer (SDE-1) & UI/UX Designer
+Role: Software Development Engineer (SDE-1)
 Current Employer: Cladbe / Property.new
 Location: India
 Email: divyanshus068@gmail.com
 Phone: +91 7617639230
-Resume PDF: https://dixen.vercel.app/sept_2026_cv.pdf
+Resume PDF: https://dixen.vercel.app/sept_2026_cv.pdf (tailored subset; this portfolio is the complete record of work and experience)
 
 ## Social & Profiles
 
@@ -21,28 +22,40 @@ Resume PDF: https://dixen.vercel.app/sept_2026_cv.pdf
 ## Experience
 
 1. **Software Development Engineer (SDE-1)** — Cladbe / Property.new (Full-time, On-site, Apr 2026 – Present)
-   - Converted from intern to full-time SDE-1. Owning end-to-end feature delivery across backend APIs, database schemas, media pipelines, and production Next.js surfaces while coordinating deployments and caching behavior.
-   - Verified highlights (from resume): 90% network payload reduction (18.5 MB → 1.8 MB), 79% main-thread execution reduction via React Server Components migration and lazy-loading 40+ UI modals, custom Cloudflare R2 media pipeline with signed URLs and Imgproxy / Bunny.net integration, and database-side property statistics aggregation.
+   - Story: https://dixen.vercel.app/experience/cladbe-property-new-sde1
+   - Company: https://cladbe.com · https://property.new
+   - Summary: Converted from intern to full-time SDE-1. Owning end-to-end feature delivery across backend APIs, database schemas, media pipelines, and production Next.js surfaces while coordinating deployments and caching behavior.
+   - Reported highlights (from resume): 90% network payload reduction (18.5 MB → 1.8 MB), 79% main-thread execution reduction via React Server Components migration and lazy-loading 40+ UI modals, custom Cloudflare R2 media pipeline with signed URLs and Imgproxy / Bunny.net integration, and database-side property statistics aggregation.
    - Tech: TypeScript, Next.js, Fastify, PostgreSQL, Cloudflare, Docker
 
 2. **Full Stack Developer Intern** — Cladbe / Property.new (Internship, On-site, Jan 2026 – Mar 2026)
-   - Translated Figma specs into production Next.js, React, Tailwind CSS, and Framer Motion views. Wired up Google Maps API, Payload Headless CMS content flows, Dockerized services, CI/CD checks, and Cloudflare CDN caching.
+   - Story: https://dixen.vercel.app/experience/cladbe-property-new-intern
+   - Company: https://cladbe.com · https://property.new
+   - Summary: Translated Figma specs into production Next.js, React, Tailwind CSS, and Framer Motion views. Wired up Google Maps API, Payload Headless CMS content flows, Dockerized services, CI/CD checks, and Cloudflare CDN caching.
    - Tech: Next.js, React, Tailwind CSS, Node.js, Express, Payload CMS, Docker
 
 3. **Shopify Developer Intern** — Ellemora (Internship, On-site, Dec 2025 – Jan 2026)
-   - Built and refined Shopify storefront sections using Liquid templates and theme customization, focusing on mobile responsiveness, cleaner layout hierarchy, and storefront load performance.
+   - Story: https://dixen.vercel.app/experience/ellemora-shopify-intern
+   - Company: https://ellemora.com/
+   - Summary: Built and refined Shopify storefront sections using Liquid templates and theme customization, focusing on mobile responsiveness, cleaner layout hierarchy, and storefront load performance.
    - Tech: Shopify, Liquid, JavaScript, HTML, CSS
 
 4. **Full Stack Developer (Volunteer)** — Ethical Learner (Volunteer, Remote, Dec 2025 – Jun 2026)
-   - Volunteered to build user and admin dashboards, live class scheduling workflows, subscription handling, and Edge JWT authentication for learning flows.
+   - Story: https://dixen.vercel.app/experience/ethical-learner-volunteer
+   - Company: https://ethicallearner.com/
+   - Summary: Volunteered to build user and admin dashboards, live class scheduling workflows, subscription handling, and Edge JWT authentication for learning flows.
    - Tech: Next.js, TypeScript, Edge JWT, Tailwind CSS
 
 5. **Full Stack Developer Intern** — EVO-A Pvt. Limited (Internship, Hybrid, Jun 2025 – Nov 2025)
-   - Led frontend delivery for 021-AI and implemented real-time chat flows with streaming responses and multi-role AI states. Iterated on prompt structure and Gemini API integration to make outputs more consistent.
+   - Story: https://dixen.vercel.app/experience/evo-a-fullstack-intern
+   - Company: https://www.evoa.co.in/
+   - Summary: Led frontend delivery for 021-AI and implemented real-time chat flows with streaming responses and multi-role AI states. Iterated on prompt structure and Gemini API integration to make outputs more consistent.
    - Tech: Next.js, TypeScript, Supabase, Gemini API, Node.js
 
 6. **UI/UX Designer Intern** — EVO-A Pvt. Limited (Internship, On-site, Apr 2025 – Jun 2025)
-   - Put together core Figma components, user flows, and clickable prototypes for early product screens—giving practical context on component states before moving into code.
+   - Story: https://dixen.vercel.app/experience/evo-a-uiux-intern
+   - Company: https://www.evoa.co.in/
+   - Summary: Put together core Figma components, user flows, and clickable prototypes for early product screens—giving practical context on component states before moving into code.
    - Tech: Figma, UX Research, UI Design, Wireframing, Prototyping
 
 ## Projects

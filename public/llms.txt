@@ -1,6 +1,6 @@
 # Divyanshu Singh — Divv the Dev
 
-> Full Stack Software Engineer (SDE-1) & UI/UX Designer building scalable web apps, backend microservices, AI/RAG tools, and product interfaces with TypeScript, Next.js, Fastify, PostgreSQL, and Figma.
+> Software Development Engineer (SDE-1) building scalable web apps, backend microservices, media pipelines, and AI/RAG tools with TypeScript, Next.js, Fastify, PostgreSQL, and Cloudflare.
 
 - Real Name: Divyanshu Singh
 - Stage Name: Divv the Dev
@@ -13,7 +13,7 @@
 - X: https://x.com/Divyans25218905
 - Figma Showcase: https://www.figma.com/design/a6VCNhB0LH8250bUB2XQvI/SHOWCASE?node-id=0-1&t=zZbVTAKwuRvHSwxl-1
 
-## Experience Deep Dives
+## Experience
 
 - [SDE-1 at Cladbe / Property.new](https://dixen.vercel.app/experience/cladbe-property-new-sde1) (Apr 2026 – Present, Full-time) — 90% payload cut (18.5 MB → 1.8 MB), 79% main-thread cut, RSC migration, 40+ lazy-loaded modals, Cloudflare R2 signed URL pipeline, DB-side stats aggregation.
 - [Full Stack Developer Intern at Cladbe / Property.new](https://dixen.vercel.app/experience/cladbe-property-new-intern) (Jan 2026 – Mar 2026)

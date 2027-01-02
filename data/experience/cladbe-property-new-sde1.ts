@@ -15,9 +15,9 @@ const cladbePropertyNewSde1: ExperienceItem = {
   description:
     "Converted from intern to full-time SDE-1. Owning end-to-end feature delivery across backend APIs, database schemas, media pipelines, and production Next.js surfaces while coordinating deployments and caching behavior.",
   highlights: [
-    "Cut network payload by 90% (18.5 MB → 1.8 MB) and main-thread execution by 79% through React Server Components migration and lazy-loading 40+ UI modals.",
-    "Built a custom Cloudflare R2 media pipeline with signed URLs and Imgproxy / Bunny.net integration.",
-    "Moved heavy property statistics and aggregations into database-side calculations and consolidated API calls.",
+    "90% network payload reduction (18.5 MB → 1.8 MB) and 79% main-thread execution reduction via React Server Components migration and lazy-loading 40+ UI modals.",
+    "Custom Cloudflare R2 media pipeline with Imgproxy and Bunny.net signed URL delivery.",
+    "Database-side property statistics and aggregations in PostgreSQL with consolidated API calls.",
   ],
   tags: [
     "TypeScript",
